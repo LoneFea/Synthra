@@ -4,467 +4,524 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Synthra — AI Education</title>
-<!-- ══════════════════════════════════════
-     ФАВИКОН ПО URL
-     Замени href на свой URL:
-     <link id="favicon" rel="icon" href="https://example.com/favicon.png">
-══════════════════════════════════════ -->
+<meta name="description" content="Synthra — курсы по искусственному интеллекту: от основ до боевых проектов.">
+<meta name="theme-color" content="#2f1892">
+<!-- Фавикон: адрес картинки задаётся в href -->
 <link id="favicon" rel="icon" href="https://res.cloudinary.com/dhoigqtt0/image/upload/v1772292739/image-Photoroo%D1%83m_28_ot1fwq.png">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400..700&family=Golos+Text:wght@400..700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg:#06030e; --purple:#6d28d9; --purple-mid:#7c3aed; --purple-light:#9333ea;
-    --purple-glow:#a78bfa; --pink:#c026d3; --glass:rgba(109,40,217,0.06);
-    --glass-border:rgba(167,139,250,0.14); --text:#ede9fe; --text-muted:#6b5f85;
-    --text-sub:#9d8fc0; --max-w:1080px;
+  :root{
+    --abyss:#07031f; --deep:#110838; --violet:#7a4dff; --iris:#a68bff; --orchid:#ee9bff;
+    --peach:#ffc49b; --foam:#f6f1ff; --mist:#c3b6ea; --haze:#9f90cf;
+    --line:rgba(203,184,255,.18);
+    --bad:#ff9d9d; --good:#a8f0cf;
+    --display:'Geologica','Segoe UI',sans-serif; --body:'Golos Text','Segoe UI',sans-serif;
+    --max-w:1240px; --pad:32px;
+    --spring:cubic-bezier(.2,1.4,.4,1); --glide:cubic-bezier(.2,.8,.2,1);
   }
   *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{background:var(--bg);color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;overflow-x:hidden;}
-  body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.022;pointer-events:none;z-index:1000;}
-  #bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none;}
-  .wrap{max-width:var(--max-w);margin:0 auto;padding:0 32px;}
+  html{scroll-behavior:smooth;background:var(--abyss);-webkit-text-size-adjust:100%;}
+  body{color:var(--foam);font-family:var(--body);font-size:16px;line-height:1.6;overflow-x:hidden;position:relative;
+    background:linear-gradient(180deg,#4427a6 0,#2a1579 420px,#1f0f66 1000px,#190b57 34%,#140947 62%,#0a0428 100%);}
+  body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.03;pointer-events:none;z-index:1000;}
+  body.near-jelly{cursor:pointer;}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit;}
+  a{color:inherit;}
+  svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;display:block;}
+  :focus-visible{outline:2px solid var(--peach);outline-offset:3px;}
+  ::selection{background:var(--peach);color:#25104f;}
+  .sprite{position:absolute;width:0;height:0;overflow:hidden;}
 
-  /* NAV */
-  nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:0 32px;transition:background .5s,backdrop-filter .5s;}
-  /* Всегда полупрозрачный фон — текст читаем даже в самом верху */
-  nav{background:rgba(6,3,14,.45);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);}
-  nav.scrolled{background:rgba(6,3,14,.82);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-bottom:1px solid var(--glass-border);}
-  .nav-inner{max-width:var(--max-w);margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;}
-  /* Ссылки в навбаре — светлее и с hover-подсветкой */
-  .nav-links a{color:rgba(237,233,254,.65);text-decoration:none;font-size:13.5px;font-weight:500;transition:color .2s;}
-  .nav-links a:hover{color:#fff;}
+  /* Вода: дальний план с рыбами и планктоном, затем медуза */
+  #bg-canvas,#jelly-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;}
+  #bg-canvas{z-index:0;}
+  #jelly-canvas{z-index:1;}
+  .rays{position:absolute;top:0;left:0;right:0;height:1100px;z-index:0;overflow:hidden;pointer-events:none;
+    -webkit-mask-image:linear-gradient(180deg,#000,transparent 90%);mask-image:linear-gradient(180deg,#000,transparent 90%);}
+  .rays i{position:absolute;top:-220px;height:1300px;width:var(--w);left:var(--l);transform-origin:50% 0;
+    background:linear-gradient(90deg,transparent,rgba(196,170,255,var(--o)),transparent);filter:blur(14px);
+    animation:ray var(--t) ease-in-out infinite alternate;}
+  @keyframes ray{from{transform:rotate(var(--a));opacity:.45}to{transform:rotate(calc(var(--a) + 7deg));opacity:1}}
 
-  /* Отступ для якорных ссылок — компенсируем высоту фикс. хедера (64px + 16px запас) */
-  #courses,#about,#order{scroll-margin-top:80px;}
+  .wrap{max-width:var(--max-w);margin:0 auto;padding:0 var(--pad);}
+  main,footer{position:relative;z-index:2;}
 
-  /* ══════════════════════════════════════
-     ЛОГО — место для URL логотипа
-     Картинка скрыта до загрузки, показываются буквы
-     Вставь URL в data-logo-url на теге .logo
-     или вызови JS: loadLogo('https://...')
-  ══════════════════════════════════════ */
-  .logo{display:flex;align-items:center;gap:10px;font-family:'Outfit',sans-serif;font-weight:700;font-size:17px;letter-spacing:-.02em;text-decoration:none;color:var(--text);}
-  .logo-mark{width:30px;height:30px;background:transparent;border-radius:8px;display:grid;place-items:center;font-size:15px;overflow:hidden;position:relative;flex-shrink:0;}
-  #logo-img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:8px;display:block;}
+  /* Стекло. Блик на кромке идёт за курсором, координаты приходят из JS в --mx и --my */
+  .glass{position:relative;--r:30px;border-radius:var(--r);
+    background:linear-gradient(150deg,rgba(255,255,255,.15),rgba(190,165,255,.06) 42%,rgba(110,70,255,.09));
+    -webkit-backdrop-filter:blur(13px) saturate(1.2);backdrop-filter:blur(13px) saturate(1.2);
+    box-shadow:inset 0 1px 1px rgba(255,255,255,.28),inset 0 -14px 34px -20px rgba(255,196,155,.35),inset 0 0 30px rgba(190,160,255,.09),0 34px 70px -30px rgba(4,0,34,.85);}
+  .glass::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.2px;pointer-events:none;z-index:3;
+    background:radial-gradient(260px circle at var(--mx,-400px) var(--my,-400px),rgba(255,255,255,.95),rgba(255,214,186,.5) 40%,transparent 72%),
+      linear-gradient(140deg,rgba(255,255,255,.62),rgba(255,255,255,.08) 32%,rgba(255,255,255,.05) 66%,rgba(255,196,155,.42));
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+    mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);}
+  .glass::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+    background:radial-gradient(420px circle at var(--mx,-600px) var(--my,-600px),rgba(255,255,255,.13),transparent 70%);}
+  .glass>*{position:relative;z-index:1;}
+
+  /* Навигация */
+  nav{position:fixed;top:16px;left:0;right:0;z-index:500;padding:0 var(--pad);pointer-events:none;}
+  .nav-inner{--r:999px;max-width:var(--max-w);margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 10px 0 22px;pointer-events:auto;transition:max-width .7s var(--glide),background-color .4s;}
+  nav.scrolled .nav-inner{max-width:860px;background-color:rgba(20,9,66,.5);}
+  .logo{display:flex;align-items:center;gap:11px;font-family:var(--display);font-weight:600;font-size:20px;letter-spacing:-.02em;text-decoration:none;color:var(--foam);}
+  .logo-mark{width:32px;height:32px;display:grid;place-items:center;position:relative;flex-shrink:0;font-size:24px;color:var(--peach);}
+  .logo-mark img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;}
   #logo-default{display:none;}
-  .logo-text .sub{color:var(--purple-glow);}
+  .nav-links{display:flex;gap:6px;list-style:none;}
+  .nav-links a{display:block;padding:9px 16px;border-radius:999px;text-decoration:none;font-size:15px;color:var(--foam);transition:background .25s;}
+  .nav-links a:hover{background:rgba(255,255,255,.13);}
+  #courses,#about,#order{scroll-margin-top:96px;}
 
-  .nav-links{display:flex;gap:28px;list-style:none;}
-  .btn-sm{padding:8px 20px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .2s;border:none;}
-  .btn-outline{background:transparent;border:1px solid var(--glass-border);color:var(--text-sub);}
-  .btn-outline:hover{border-color:var(--purple-glow);color:var(--text);}
-  .btn-filled{background:linear-gradient(135deg,var(--purple),var(--purple-light));color:#fff;box-shadow:0 4px 16px rgba(109,40,217,.35);}
-  .btn-filled:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(109,40,217,.5);}
+  /* Кнопки */
+  .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:999px;font-weight:600;white-space:nowrap;transition:transform .45s var(--spring),box-shadow .3s,background .3s;}
+  .btn:active{transform:scale(.95);}
+  .btn-main{background:radial-gradient(120% 160% at 30% 0,#fff0e2,var(--peach) 46%,#ff9f86 100%);color:#2b1055;
+    box-shadow:inset 0 1.5px 1px rgba(255,255,255,.85),inset 0 -8px 16px -8px rgba(190,50,90,.55),0 12px 34px -10px rgba(255,165,130,.65);}
+  .btn-main:hover{transform:scale(1.035);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.9),inset 0 -8px 16px -8px rgba(190,50,90,.55),0 16px 46px -8px rgba(255,165,130,.9);}
+  .btn-glass{background:rgba(255,255,255,.12);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 0 0 1px rgba(255,255,255,.12);}
+  .btn-glass:hover{background:rgba(255,255,255,.22);transform:scale(1.035);}
+  .btn-sm{height:44px;padding:0 22px;font-size:15px;}
+  .btn-lg{height:60px;padding:0 34px;font-size:18px;}
+  .bubble{position:fixed;z-index:700;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,.12) 24%,rgba(190,160,255,.12) 60%,rgba(255,255,255,.5) 100%);}
 
-  /* HERO */
-  .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:110px 32px 80px;gap:48px;max-width:var(--max-w);margin:0 auto;position:relative;z-index:2;}
-  .hero-eyebrow{display:inline-flex;align-items:center;gap:7px;padding:5px 13px;border:1px solid rgba(167,139,250,.25);border-radius:100px;font-size:11px;font-weight:600;color:var(--purple-glow);background:rgba(109,40,217,.08);letter-spacing:.08em;text-transform:uppercase;margin-bottom:22px;animation:fadeUp .7s ease both;}
-  .e-dot{width:5px;height:5px;background:var(--purple-glow);border-radius:50%;box-shadow:0 0 6px var(--purple-glow);animation:blink 2s infinite;}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-  @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-  .hero-title{font-family:'Outfit',sans-serif;font-size:clamp(34px,4vw,52px);font-weight:700;line-height:1.08;letter-spacing:-.03em;margin-bottom:16px;animation:fadeUp .7s .08s ease both;}
-  .hero-title .grad{background:linear-gradient(135deg,var(--purple-glow) 0%,#e879f9 60%,var(--purple-glow) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200% auto;animation:gradShift 4s linear infinite;}
-  @keyframes gradShift{0%{background-position:0%}100%{background-position:200%}}
-  .hero-desc{font-size:15px;color:var(--text-sub);line-height:1.7;max-width:400px;margin-bottom:32px;font-weight:300;animation:fadeUp .7s .16s ease both;}
-  .hero-actions{display:flex;gap:12px;align-items:center;margin-bottom:40px;animation:fadeUp .7s .22s ease both;}
-  .btn-hero{padding:12px 28px;border-radius:12px;font-size:14px;font-weight:700;background:linear-gradient(135deg,var(--purple),var(--pink));border:none;color:#fff;cursor:pointer;font-family:inherit;box-shadow:0 6px 24px rgba(109,40,217,.4);transition:all .25s;}
-  .btn-hero:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(109,40,217,.55);}
-  .hero-stats{display:flex;gap:28px;padding-top:28px;border-top:1px solid var(--glass-border);animation:fadeUp .7s .28s ease both;}
-  .hst-n{font-family:'Outfit',sans-serif;font-size:24px;font-weight:700;background:linear-gradient(135deg,var(--text),var(--purple-glow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-  .hst-l{font-size:11px;color:var(--text-muted);margin-top:1px;}
+  /* Первый экран */
+  .hero{min-height:100vh;min-height:100svh;max-width:var(--max-w);margin:0 auto;padding:128px var(--pad) 36px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);grid-template-rows:1fr auto;column-gap:40px;row-gap:44px;}
+  .hero-left{align-self:center;}
+  .hero-title{font-family:var(--display);font-weight:500;font-size:clamp(38px,5.4vw,78px);line-height:1.02;letter-spacing:-.045em;margin-bottom:28px;text-wrap:balance;text-shadow:0 2px 40px rgba(30,8,110,.5);}
+  .hero-desc{font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#ddd2fb;max-width:27em;margin-bottom:38px;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:22px;align-items:center;}
+  .online{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--mist);}
+  .online strong{font-family:var(--display);font-weight:600;font-size:18px;color:var(--foam);font-variant-numeric:tabular-nums;}
+  .online-dot{width:10px;height:10px;border-radius:50%;background:var(--peach);position:relative;}
+  .online-dot::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--peach);animation:ping 3.2s ease-out infinite;}
+  @keyframes ping{0%{transform:scale(1);opacity:.7}60%,100%{transform:scale(3.6);opacity:0}}
+  .hero-right{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-end;gap:26px;}
+  .jelly-note{font-size:14px;line-height:1.5;color:#d3c6f7;max-width:200px;margin-bottom:auto;margin-top:8px;text-wrap:balance;}
 
-  /* HERO CARD */
-  .hero-right{position:relative;display:flex;align-items:center;justify-content:center;}
-  .card-stack{position:relative;width:340px;height:460px;}
-  .main-card{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);width:290px;background:rgba(10,6,23,.92);border:1px solid var(--glass-border);border-radius:20px;padding:22px;backdrop-filter:blur(24px);box-shadow:0 24px 64px rgba(0,0,0,.5),0 0 0 1px rgba(167,139,250,.08);z-index:4;animation:cfloat 5s ease-in-out infinite;}
-  @keyframes cfloat{0%,100%{transform:translate(-50%,-50%) translateY(0)}50%{transform:translate(-50%,-50%) translateY(-10px)}}
-  .mc-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;font-size:10px;font-weight:700;background:rgba(109,40,217,.18);border:1px solid rgba(109,40,217,.3);color:var(--purple-glow);letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px;}
-  .mc-img-area{width:100%;height:130px;border-radius:12px;margin-bottom:14px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;border:1px solid var(--glass-border);background:linear-gradient(135deg,rgba(109,40,217,.18),rgba(192,38,211,.08));}
-  .mc-img-area .grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(167,139,250,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.05) 1px,transparent 1px);background-size:20px 20px;}
-  #card-course-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:11px;display:none;}
-  .mc-img-placeholder{position:relative;z-index:1;font-size:40px;}
-  .mc-img-input-wrap{position:absolute;bottom:6px;left:6px;right:6px;z-index:2;display:flex;gap:5px;}
-  #card-img-url{flex:1;padding:5px 8px;background:rgba(0,0,0,.55);border:1px solid rgba(167,139,250,.3);border-radius:7px;color:#fff;font-size:10px;font-family:inherit;outline:none;}
-  #card-img-url::placeholder{color:rgba(167,139,250,.5);}
-  .mc-img-btn{padding:5px 9px;background:var(--purple);border:none;border-radius:7px;color:#fff;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;}
-  .mc-title{font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;margin-bottom:7px;}
-  .mc-meta{display:flex;gap:10px;font-size:11px;color:var(--text-muted);margin-bottom:14px;}
-  .prog-label{display:flex;justify-content:space-between;font-size:10px;color:var(--text-muted);margin-bottom:5px;}
-  .prog-track{height:4px;background:rgba(255,255,255,.06);border-radius:2px;overflow:hidden;}
-  .prog-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--purple),var(--pink));width:72%;position:relative;}
-  .prog-fill::after{content:'';position:absolute;right:0;top:50%;transform:translateY(-50%);width:7px;height:7px;background:var(--pink);border-radius:50%;box-shadow:0 0 5px var(--pink);}
-  .fl{position:absolute;background:rgba(10,6,23,.92);border:1px solid var(--glass-border);border-radius:13px;padding:12px 15px;backdrop-filter:blur(16px);z-index:5;}
-  .fl-online{top:14px;right:-14px;display:flex;align-items:center;gap:8px;white-space:nowrap;}
-  .online-dot{width:7px;height:7px;background:#22c55e;border-radius:50%;box-shadow:0 0 7px #22c55e;animation:blink 1.4s infinite;flex-shrink:0;}
-  .fl-online-txt strong{display:block;font-family:'Outfit',sans-serif;font-size:16px;font-weight:700;}
-  .fl-online-txt span{font-size:10px;color:var(--text-muted);}
-  .fl-rating{bottom:60px;left:-22px;text-align:center;}
-  .fl-stars{color:#f59e0b;font-size:11px;margin-bottom:3px;}
-  .fl-rn{font-family:'Outfit',sans-serif;font-size:22px;font-weight:800;}
-  .fl-rl{font-size:10px;color:var(--text-muted);}
+  .main-card{--r:32px;width:min(100%,312px);padding:12px;animation:sway 9s ease-in-out infinite;}
+  @keyframes sway{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-12px) rotate(.6deg)}}
+  .mc-img-area{height:142px;border-radius:20px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;background:linear-gradient(135deg,rgba(122,77,255,.5),rgba(238,155,255,.25));}
+  #card-course-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none;}
+  .mc-img-placeholder{position:relative;z-index:1;font-size:48px;}
+  .mc-img-input-wrap{position:absolute;bottom:8px;left:8px;right:8px;z-index:2;display:flex;gap:6px;}
+  #card-img-url{flex:1;min-width:0;padding:7px 10px;background:rgba(10,4,40,.7);border:1px solid var(--line);border-radius:10px;color:var(--foam);font-size:12px;font-family:inherit;outline:none;}
+  #card-img-url::placeholder{color:var(--haze);}
+  .mc-img-btn{padding:7px 12px;background:var(--violet);border-radius:10px;font-size:12px;font-weight:600;}
+  .mc-body{padding:0 10px 10px;}
+  .mc-kind{font-size:14px;color:var(--peach);margin-bottom:4px;}
+  .mc-title{font-family:var(--display);font-size:20px;font-weight:600;letter-spacing:-.02em;margin-bottom:10px;}
+  .mc-meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mist);margin-bottom:16px;}
+  .mc-meta span{display:flex;align-items:center;gap:6px;}
+  .prog-label{display:flex;justify-content:space-between;font-size:14px;color:var(--mist);margin-bottom:7px;}
+  .prog-label b{color:var(--foam);font-weight:600;}
+  .prog-track,.bar-track{height:10px;border-radius:99px;background:rgba(8,2,40,.45);box-shadow:inset 0 1px 3px rgba(0,0,0,.5),inset 0 -1px 0 rgba(255,255,255,.12);overflow:hidden;}
+  .prog-fill,.bar-fill{height:100%;border-radius:99px;position:relative;overflow:hidden;background:linear-gradient(90deg,var(--violet),var(--orchid) 70%,var(--peach));box-shadow:inset 0 2px 1px rgba(255,255,255,.45);}
+  .prog-fill{width:72%;}
+  .prog-fill::after,.bar-fill::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent);transform:translateX(-100%);animation:signal 5s ease-in-out infinite;}
+  @keyframes signal{0%,55%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 
-  /* STATS */
-  .stats-band{border-top:1px solid var(--glass-border);border-bottom:1px solid var(--glass-border);padding:52px 32px;position:relative;z-index:2;}
-  .stats-inner{max-width:var(--max-w);margin:0 auto;display:flex;justify-content:space-between;align-items:center;}
-  .stat-b{text-align:center;flex:1;}
-  .stat-n{font-family:'Outfit',sans-serif;font-size:42px;font-weight:700;background:linear-gradient(135deg,var(--text) 30%,var(--purple-glow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
-  .stat-l{font-size:12px;color:var(--text-muted);margin-top:6px;}
-  .stat-div{width:1px;height:48px;background:var(--glass-border);}
+  .stats{--r:36px;grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);padding:26px 14px;}
+  .stat-b{padding:0 26px;}
+  .stat-b+.stat-b{border-left:1px solid var(--line);}
+  .stat-n{font-family:var(--display);font-size:clamp(30px,3.4vw,46px);font-weight:500;letter-spacing:-.04em;line-height:1.1;display:flex;align-items:center;gap:8px;}
+  .stat-n svg{font-size:.55em;fill:var(--peach);stroke:none;}
+  .stat-l{font-size:15px;color:var(--mist);margin-top:4px;line-height:1.4;}
 
-  /* SECTION */
-  .section{padding:88px 32px;position:relative;z-index:2;}
-  .sec-eye{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;}
-  .sec-title{font-family:'Outfit',sans-serif;font-size:clamp(24px,3vw,34px);font-weight:700;line-height:1.15;letter-spacing:-.025em;}
-  .sec-title .g{background:linear-gradient(135deg,var(--purple-glow),#e879f9);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:36px;}
+  /* Секции */
+  .section{padding:130px 0 0;}
+  .sec-title{font-family:var(--display);font-size:clamp(32px,4.6vw,62px);font-weight:500;line-height:1.06;letter-spacing:-.04em;text-wrap:balance;}
+  .sec-head{margin-bottom:48px;}
+  .sec-head .sec-title{max-width:12em;}
+  /* Стеклянные панели всплывают, а не проявляются: прозрачность родителя отключает backdrop-filter */
+  .reveal{transform:translateY(70px) rotate(var(--tilt,.8deg));transition:transform 1.3s var(--glide);}
+  .reveal.on{transform:none;}
 
-  /* COURSES */
-  .courses-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
-  .course-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:18px;overflow:hidden;transition:all .3s cubic-bezier(.4,0,.2,1);}
-  .course-card:hover{border-color:rgba(167,139,250,.32);transform:translateY(-5px);box-shadow:0 16px 48px rgba(109,40,217,.12);}
-  .cc-img{height:130px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;overflow:hidden;}
-  .cc-body{padding:20px;}
-  .cc-tags{display:flex;gap:5px;margin-bottom:11px;}
-  .cc-tag{padding:3px 9px;border-radius:20px;font-size:10px;font-weight:700;letter-spacing:.04em;}
-  .t-p{background:rgba(109,40,217,.14);border:1px solid rgba(109,40,217,.28);color:var(--purple-glow);}
-  .t-k{background:rgba(192,38,211,.1);border:1px solid rgba(192,38,211,.22);color:#e879f9;}
-  .cc-name{font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;margin-bottom:7px;line-height:1.3;}
-  .cc-desc{font-size:12px;color:var(--text-muted);line-height:1.6;margin-bottom:16px;}
-  .cc-foot{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--glass-border);}
-  .cc-price{font-family:'Outfit',sans-serif;font-size:18px;font-weight:800;background:linear-gradient(135deg,var(--text),var(--purple-glow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
-  .cc-info{font-size:10px;color:var(--text-muted);margin-top:2px;}
-  .btn-cc{padding:7px 16px;background:linear-gradient(135deg,var(--purple),var(--purple-light));border:none;border-radius:9px;color:#fff;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;}
-  .btn-cc:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(109,40,217,.4);}
+  /* Курсы */
+  .courses-grid{display:grid;grid-template-columns:1.16fr 1fr;grid-template-rows:1fr 1fr;gap:22px;}
+  .course-card{--r:34px;cursor:pointer;display:grid;overflow:hidden;min-height:300px;transition:transform .5s var(--glide);transform:perspective(1100px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));}
+  .course-card.tilting{transition:transform .12s linear;}
+  .course-card.big{grid-row:1/3;grid-template-rows:minmax(300px,1fr) auto;}
+  .course-card:not(.big){grid-template-columns:1.25fr 1fr;}
+  .cc-img{position:relative;min-height:200px;}
+  .creature{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  .course-card:not(.big) .cc-img{order:2;margin-left:-60px;}
+  .cc-body{position:relative;z-index:1;padding:28px 30px 28px;display:flex;flex-direction:column;}
+  .course-card.big .cc-body{padding:0 36px 34px;}
+  .cc-tags{display:flex;gap:14px;font-size:15px;color:var(--peach);margin-bottom:8px;}
+  .cc-name{font-family:var(--display);font-size:25px;font-weight:600;letter-spacing:-.03em;line-height:1.16;margin-bottom:10px;}
+  .big .cc-name{font-size:clamp(28px,3vw,42px);font-weight:500;}
+  .cc-desc{font-size:16px;line-height:1.5;color:var(--mist);margin-bottom:22px;max-width:30em;}
+  .cc-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-top:auto;}
+  .cc-price{font-family:var(--display);font-size:28px;font-weight:600;letter-spacing:-.03em;line-height:1.1;}
+  .big .cc-price{font-size:38px;}
+  .cc-info{font-size:14px;color:var(--mist);margin-top:4px;}
 
-  /* TWO-COL */
-  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
-  .glass-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:20px;padding:28px;}
-  .chart-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;}
-  .ch-title{font-family:'Outfit',sans-serif;font-size:15px;font-weight:700;}
-  .ch-sub{font-size:11px;color:var(--text-muted);margin-top:2px;}
-  .ch-badge{padding:4px 10px;background:rgba(109,40,217,.16);border:1px solid rgba(109,40,217,.3);border-radius:20px;font-size:10px;color:var(--purple-glow);font-weight:600;}
-  .donut-wrap{display:flex;align-items:center;gap:22px;margin-bottom:20px;}
-  .donut-legend{display:flex;flex-direction:column;gap:10px;}
-  .dl-item{display:flex;align-items:center;gap:8px;font-size:12px;}
-  .dl-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
-  .dl-name{color:var(--text-sub);}
-  .dl-val{margin-left:auto;font-weight:700;color:var(--text);padding-left:12px;}
-  .bar-chart{display:flex;flex-direction:column;gap:11px;}
-  .bar-row{display:flex;align-items:center;gap:10px;}
-  .bar-lbl{font-size:11px;color:var(--text-muted);width:76px;flex-shrink:0;}
-  .bar-track{flex:1;height:5px;background:rgba(255,255,255,.05);border-radius:3px;overflow:hidden;}
-  .bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--purple),var(--pink));animation:barIn 1.2s ease-out both;transform-origin:left;}
-  @keyframes barIn{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-  .bar-val{font-size:10px;color:var(--purple-glow);font-weight:700;width:28px;text-align:right;}
+  /* О школе */
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch;}
+  .pane{--r:34px;padding:36px;}
+  .ch-title{font-family:var(--display);font-size:24px;font-weight:600;letter-spacing:-.03em;line-height:1.2;}
+  .ch-sub{font-size:15px;color:var(--mist);margin-top:4px;}
+  .cells{position:relative;width:100%;max-width:480px;aspect-ratio:100/76;margin:18px auto 26px;}
+  .cell{position:absolute;aspect-ratio:1;display:grid;place-content:center;text-align:center;
+    background:radial-gradient(circle at 27% 21%,rgba(255,255,255,.7) 0,rgba(255,255,255,.1) 12%,transparent 30%),radial-gradient(circle at 50% 55%,transparent 45%,var(--tint) 100%);
+    box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.35),inset 0 -14px 30px -8px var(--tint),inset 0 8px 18px rgba(255,255,255,.12);
+    border-radius:50%;animation:wobble var(--t) ease-in-out infinite;transition:scale .6s var(--spring);}
+  .cell:hover{scale:1.06;}
+  .cell b{font-family:var(--display);font-weight:500;font-size:clamp(26px,3vw,42px);letter-spacing:-.04em;line-height:1;}
+  .cell span{font-size:14px;line-height:1.3;color:#e4daff;margin-top:6px;}
+  @keyframes wobble{0%,100%{border-radius:50% 50% 50% 50%/50% 50% 50% 50%;transform:translate(0,0)}25%{border-radius:53% 47% 48% 52%/47% 52% 48% 53%;transform:translate(3px,-5px)}50%{border-radius:48% 52% 53% 47%/52% 48% 53% 47%;transform:translate(-2px,-9px)}75%{border-radius:51% 49% 47% 53%/49% 53% 47% 51%;transform:translate(-4px,-3px)}}
+  .bars-title{font-size:16px;font-weight:600;margin-bottom:14px;}
+  .bar-chart{display:flex;flex-direction:column;gap:13px;}
+  .bar-row{display:grid;grid-template-columns:96px 1fr 44px;align-items:center;gap:14px;font-size:15px;color:var(--mist);}
+  .bar-fill{transform-origin:left;transform:scaleX(0);transition:transform 1.6s .25s var(--glide);}
+  .on .bar-fill{transform:scaleX(1);}
+  .bar-val{font-weight:600;color:var(--foam);text-align:right;font-variant-numeric:tabular-nums;}
+  .about-card{display:flex;flex-direction:column;gap:22px;}
+  .about-text{font-size:20px;line-height:1.55;color:#ddd2fb;}
+  .team{display:flex;flex-direction:column;margin-top:auto;}
+  .team-member{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line);}
+  .team-member:last-child{padding-bottom:0;}
+  .tm-av-wrap{position:relative;width:60px;height:60px;flex-shrink:0;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.25),0 0 26px rgba(166,139,255,.4);transition:transform .5s var(--spring);}
+  .team-member:hover .tm-av-wrap{transform:scale(1.1);}
+  .tm-av{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:18px;}
+  .tm-av-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:none;}
+  .tm-name{font-size:17px;font-weight:600;line-height:1.3;}
+  .tm-role{font-size:15px;color:var(--mist);}
+  .tm-badge{margin-left:auto;font-size:15px;color:var(--peach);}
 
-  /* TEAM */
-  .about-card{display:flex;flex-direction:column;gap:20px;}
-  .about-hdr{display:flex;align-items:center;gap:14px;}
-  .about-icon{width:48px;height:48px;background:linear-gradient(135deg,rgba(109,40,217,.2),rgba(192,38,211,.1));border:1px solid var(--glass-border);border-radius:13px;display:grid;place-items:center;font-size:22px;flex-shrink:0;}
-  .about-ttl{font-family:'Outfit',sans-serif;font-size:16px;font-weight:700;}
-  .about-sub{font-size:12px;color:var(--text-muted);margin-top:2px;}
-  .about-text{font-size:13px;color:var(--text-sub);line-height:1.7;font-weight:300;}
-  .team-member{display:flex;align-items:center;gap:12px;padding:12px 14px;background:rgba(0,0,0,.2);border:1px solid var(--glass-border);border-radius:12px;}
-  .tm-av-wrap{position:relative;width:36px;height:36px;flex-shrink:0;}
-  .tm-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;}
-  .tm-av-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:none;border:2px solid rgba(167,139,250,.3);}
-  .tm-name{font-size:13px;font-weight:600;}
-  .tm-role{font-size:10px;color:var(--text-muted);margin-top:1px;}
-  .tm-badge{margin-left:auto;padding:3px 9px;background:rgba(109,40,217,.15);border:1px solid rgba(109,40,217,.25);border-radius:20px;font-size:10px;color:var(--purple-glow);font-weight:600;}
+  /* Преимущества на одном нерве */
+  .why{margin-top:120px;}
+  .nerve{display:block;width:100%;height:70px;overflow:visible;margin-bottom:12px;}
+  .nerve .n-base{fill:none;stroke:rgba(203,184,255,.38);stroke-width:1.5;vector-effect:non-scaling-stroke;}
+  .nerve .n-pulse{fill:none;stroke:var(--peach);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:5 105;stroke-dashoffset:6;filter:drop-shadow(0 0 7px var(--peach));animation:nerve 5.5s cubic-bezier(.5,.1,.5,.9) infinite;}
+  @keyframes nerve{0%{stroke-dashoffset:6}80%,100%{stroke-dashoffset:-101}}
+  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;}
+  .why-card{position:relative;}
+  .why-title{font-family:var(--display);font-size:22px;font-weight:600;letter-spacing:-.03em;line-height:1.18;margin-bottom:10px;}
+  .why-text{font-size:16px;line-height:1.55;color:var(--mist);}
 
-  /* WHY */
-  .why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:36px;}
-  .why-card{background:var(--glass);border:1px solid var(--glass-border);border-radius:18px;padding:24px 20px;transition:all .3s;position:relative;overflow:hidden;}
-  .why-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--purple-glow),transparent);opacity:0;transition:opacity .3s;}
-  .why-card:hover{border-color:rgba(167,139,250,.3);transform:translateY(-4px);}
-  .why-card:hover::before{opacity:1;}
-  .why-ic{font-size:26px;margin-bottom:14px;display:block;}
-  .why-title{font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;margin-bottom:7px;}
-  .why-text{font-size:12px;color:var(--text-muted);line-height:1.6;}
+  /* Запись */
+  .order-wrap{--r:44px;padding:64px;background-color:rgba(18,8,62,.34);}
+  .order-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:64px;align-items:start;}
+  .order-left p{font-size:18px;line-height:1.6;color:#ddd2fb;margin:22px 0 30px;max-width:28em;}
+  .perks{display:flex;flex-direction:column;gap:14px;}
+  .perk{display:flex;align-items:center;gap:14px;font-size:17px;}
+  .perk svg{font-size:22px;color:var(--peach);}
+  .order-form{display:flex;flex-direction:column;gap:12px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .fg{display:flex;flex-direction:column;gap:6px;min-width:0;}
+  .fl-lbl{font-size:15px;color:#ddd2fb;}
+  .fi{width:100%;height:54px;padding:0 18px;border-radius:16px;border:1px solid rgba(203,184,255,.26);background:rgba(9,3,42,.5);box-shadow:inset 0 3px 10px rgba(0,0,0,.35),inset 0 -1px 0 rgba(255,255,255,.1);color:var(--foam);font-size:16px;font-family:inherit;outline:none;transition:border-color .25s,box-shadow .25s;-webkit-appearance:none;appearance:none;}
+  .fi::placeholder{color:var(--haze);}
+  .fi:focus{border-color:var(--peach);box-shadow:inset 0 3px 10px rgba(0,0,0,.35),0 0 0 4px rgba(255,196,155,.18),0 0 34px rgba(255,196,155,.18);}
+  .fi.err{border-color:var(--bad);box-shadow:0 0 0 4px rgba(255,120,120,.16);}
+  .fi.ok{border-color:var(--good);}
+  .field-hint{font-size:14px;line-height:1.3;min-height:18px;color:var(--mist);}
+  .field-hint.err{color:var(--bad);}
+  .field-hint.ok{color:var(--good);}
+  .sel{position:relative;}
+  .sel svg{position:absolute;right:18px;top:50%;margin-top:-.5em;pointer-events:none;color:var(--mist);}
+  select.fi{padding-right:46px;cursor:pointer;text-overflow:ellipsis;}
+  select.fi option{background:#170b4a;color:var(--foam);}
+  .mail-note{display:flex;gap:14px;margin-top:34px;padding-top:28px;border-top:1px solid var(--line);max-width:30em;font-size:15px;line-height:1.5;color:var(--mist);}
+  .mail-note svg{font-size:24px;color:var(--iris);margin-top:2px;}
+  .btn-submit{height:62px;font-size:18px;margin-top:10px;}
+  .form-note{font-size:14px;color:var(--mist);text-align:center;}
+  .success-msg{display:none;padding:56px 32px;text-align:center;border-radius:28px;background:radial-gradient(circle at 50% 0,rgba(255,196,155,.28),rgba(255,255,255,.05) 70%);box-shadow:inset 0 0 0 1px rgba(255,214,186,.35);}
+  .success-msg h3{font-family:var(--display);font-size:32px;font-weight:500;letter-spacing:-.03em;margin-bottom:12px;}
+  .success-msg p{font-size:17px;color:#ddd2fb;}
 
-  /* ORDER */
-  .order-wrap{background:linear-gradient(135deg,rgba(109,40,217,.07),rgba(192,38,211,.03));border:1px solid var(--glass-border);border-radius:24px;padding:52px;position:relative;overflow:hidden;max-width:var(--max-w);margin:0 auto;}
-  .order-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--purple-glow),#e879f9,transparent);}
-  .order-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:start;}
-  .order-left p{font-size:14px;color:var(--text-sub);line-height:1.7;margin:14px 0 24px;font-weight:300;}
-  .perks{display:flex;flex-direction:column;gap:11px;}
-  .perk{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text-sub);}
-  .perk-ic{width:28px;height:28px;background:rgba(109,40,217,.14);border:1px solid rgba(109,40,217,.22);border-radius:7px;display:grid;place-items:center;font-size:13px;flex-shrink:0;}
-  .order-form{display:flex;flex-direction:column;gap:14px;}
-  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
-  .fg{display:flex;flex-direction:column;gap:5px;}
-  .fl-lbl{font-size:11px;color:var(--text-muted);font-weight:600;letter-spacing:.06em;text-transform:uppercase;}
-  .fi{padding:12px 16px;background:rgba(0,0,0,.28);border:1px solid var(--glass-border);border-radius:11px;color:var(--text);font-size:13px;font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none;}
-  .fi::placeholder{color:var(--text-muted);}
-  .fi:focus{border-color:var(--purple-glow);box-shadow:0 0 0 3px rgba(109,40,217,.12);}
-  .fi.err{border-color:rgba(239,68,68,.6)!important;box-shadow:0 0 0 3px rgba(239,68,68,.1)!important;}
-  .fi.ok{border-color:rgba(34,197,94,.5)!important;}
-  .field-hint{font-size:10px;min-height:14px;transition:color .2s;color:var(--text-muted);}
-  .field-hint.err{color:#f87171;}
-  .field-hint.ok{color:#86efac;}
-  select.fi option{background:#0a0617;}
-  .mail-note{display:flex;align-items:flex-start;gap:10px;padding:13px 15px;background:rgba(109,40,217,.08);border:1px solid rgba(109,40,217,.2);border-radius:11px;font-size:12px;color:var(--text-sub);line-height:1.6;}
-  .btn-submit{padding:14px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--pink));border:none;color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 6px 24px rgba(109,40,217,.4);transition:all .25s;margin-top:4px;}
-  .btn-submit:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(109,40,217,.55);}
-  .form-note{font-size:11px;color:var(--text-muted);text-align:center;line-height:1.5;}
-  .success-msg{display:none;text-align:center;padding:32px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);border-radius:16px;}
-  .success-msg h3{font-family:'Outfit',sans-serif;font-size:20px;font-weight:700;margin-bottom:8px;color:#86efac;}
-  .success-msg p{font-size:13px;color:var(--text-muted);line-height:1.6;}
+  /* Дно с актиниями */
+  footer{margin-top:230px;background:linear-gradient(180deg,rgba(6,2,25,0),#050115 90px);}
+  #seabed{position:absolute;left:0;right:0;top:-150px;width:100%;height:240px;pointer-events:none;}
+  .footer-inner{position:relative;max-width:var(--max-w);margin:0 auto;padding:120px var(--pad) 32px;}
+  .footer-top{display:flex;justify-content:space-between;gap:48px;margin-bottom:56px;}
+  .footer-desc{font-size:16px;color:var(--mist);max-width:20em;margin-top:16px;}
+  .footer-links{display:flex;gap:72px;}
+  .fc h4{font-size:16px;font-weight:600;margin-bottom:14px;}
+  .fc a,.fc button{display:block;color:var(--mist);text-decoration:none;font-size:16px;padding:5px 0;transition:color .2s;}
+  .fc a:hover,.fc button:hover{color:var(--peach);}
+  .footer-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:24px;border-top:1px solid var(--line);font-size:14px;color:var(--haze);}
 
-  /* FOOTER */
-  footer{border-top:1px solid var(--glass-border);padding:44px 32px 28px;position:relative;z-index:2;}
-  .footer-inner{max-width:var(--max-w);margin:0 auto;}
-  .footer-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:36px;}
-  .footer-desc{font-size:12px;color:var(--text-muted);max-width:220px;line-height:1.6;margin-top:10px;}
-  .footer-links{display:flex;gap:52px;}
-  .fc h4{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-sub);margin-bottom:14px;}
-  .fc a{display:block;color:var(--text-muted);text-decoration:none;font-size:12px;margin-bottom:9px;transition:color .2s;cursor:pointer;}
-  .fc a:hover{color:var(--text);}
-  .footer-bottom{display:flex;justify-content:space-between;padding-top:20px;border-top:1px solid var(--glass-border);font-size:11px;color:var(--text-muted);}
-
-  /* REVEAL */
-  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
-  .reveal.on{opacity:1;transform:translateY(0);}
-
-  /* ════ МОДАЛЬНЫЕ ПОПАПЫ ════ */
-  .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);z-index:800;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .25s;}
-  .modal-overlay.open{opacity:1;pointer-events:all;}
-  .modal{background:#0e0819;border:1px solid var(--glass-border);border-radius:20px;padding:32px;max-width:480px;width:90%;max-height:80vh;overflow-y:auto;transform:translateY(20px) scale(.97);transition:transform .25s;position:relative;}
-  .modal-overlay.open .modal{transform:translateY(0) scale(1);}
-  .modal-close{position:absolute;top:16px;right:16px;width:28px;height:28px;background:rgba(255,255,255,.06);border:1px solid var(--glass-border);border-radius:50%;display:grid;place-items:center;cursor:pointer;font-size:14px;transition:background .2s;}
-  .modal-close:hover{background:rgba(255,255,255,.12);}
-  .modal-title{font-family:'Outfit',sans-serif;font-size:18px;font-weight:700;margin-bottom:6px;}
-  .modal-sub{font-size:12px;color:var(--text-muted);margin-bottom:24px;}
-
-  /* Контакты */
-  .contact-item{display:flex;align-items:center;gap:14px;padding:14px 16px;background:rgba(109,40,217,.07);border:1px solid var(--glass-border);border-radius:12px;margin-bottom:10px;cursor:pointer;transition:all .2s;position:relative;}
-  .contact-item:hover{border-color:rgba(167,139,250,.3);background:rgba(109,40,217,.12);}
-  .ci-icon{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-size:18px;flex-shrink:0;}
-  .ci-label{font-size:11px;color:var(--text-muted);margin-bottom:2px;}
-  .ci-value{font-size:14px;font-weight:600;color:var(--text);}
-  .ci-copy{margin-left:auto;padding:5px 12px;background:rgba(109,40,217,.15);border:1px solid rgba(109,40,217,.25);border-radius:7px;font-size:11px;color:var(--purple-glow);font-weight:600;white-space:nowrap;transition:all .2s;}
-  .ci-copy.copied{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.3);color:#86efac;}
-  .contact-item:hover .ci-copy{background:rgba(109,40,217,.25);}
-
-  /* FAQ */
-  .faq-item{border:1px solid var(--glass-border);border-radius:12px;margin-bottom:8px;overflow:hidden;}
-  .faq-q{padding:16px 18px;font-size:14px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:background .2s;}
-  .faq-q:hover{background:rgba(109,40,217,.07);}
-  .faq-chevron{font-size:12px;color:var(--text-muted);transition:transform .25s;}
+  /* Модальные окна */
+  .modal-overlay{position:fixed;inset:0;z-index:800;display:grid;place-items:center;padding:18px;background:rgba(7,2,34,.62);visibility:hidden;pointer-events:none;opacity:0;transition:opacity .3s,visibility 0s .3s;}
+  .modal-overlay.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s;}
+  .modal{position:relative;width:100%;max-width:560px;max-height:88vh;max-height:88svh;overflow-y:auto;overscroll-behavior:contain;border-radius:34px;padding:34px;
+    background:linear-gradient(160deg,#35208a,#1d0f5c 45%,#170b4c);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.4),inset 0 0 0 1px rgba(203,184,255,.24),inset 0 -30px 60px -40px rgba(255,196,155,.5),0 50px 120px rgba(0,0,0,.6);
+    transform:translateY(60px) scale(.9);transition:transform .6s var(--spring);scrollbar-width:thin;scrollbar-color:rgba(203,184,255,.4) transparent;}
+  .modal-overlay.open .modal{transform:none;}
+  .modal-close{position:absolute;top:20px;right:20px;z-index:4;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:rgba(20,9,66,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);transition:transform .5s var(--spring),background .2s;}
+  .modal-close:hover{background:rgba(255,255,255,.2);transform:rotate(90deg);}
+  .modal-title{font-family:var(--display);font-size:30px;font-weight:500;letter-spacing:-.035em;line-height:1.12;margin-bottom:8px;padding-right:50px;}
+  .modal-sub{font-size:16px;line-height:1.5;color:var(--mist);margin-bottom:24px;}
+  .course-modal-img{position:relative;height:230px;margin:-34px -34px 22px;border-radius:34px 34px 0 0;overflow:hidden;background:radial-gradient(circle at 50% 30%,rgba(166,139,255,.4),transparent 70%);}
+  .course-modal-img+.modal-title{padding-right:0;}
+  .course-modal-grid{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:14px 20px;padding:18px 0;margin-bottom:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .cmg-label{font-size:14px;color:var(--mist);}
+  .cmg-val{font-size:17px;font-weight:600;}
+  .topics-title{font-size:17px;font-weight:600;margin-bottom:12px;}
+  .course-topics{list-style:none;margin-bottom:28px;}
+  .ct-item{position:relative;padding:0 0 14px 28px;font-size:16px;line-height:1.45;color:#ddd2fb;}
+  .ct-item::before{content:'';position:absolute;left:2px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--peach);box-shadow:0 0 12px var(--peach);}
+  .ct-item:not(:last-child)::after{content:'';position:absolute;left:6px;top:20px;bottom:-4px;width:1px;background:var(--line);}
+  .btn-enroll{width:100%;height:60px;font-size:18px;}
+  .contact-item{width:100%;display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line);}
+  .ci-icon{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:rgba(255,255,255,.1);color:var(--peach);flex-shrink:0;transition:transform .5s var(--spring);}
+  .contact-item:hover .ci-icon{transform:scale(1.12) rotate(-8deg);}
+  .ci-text{min-width:0;}
+  .ci-label{display:block;font-size:14px;color:var(--mist);}
+  .ci-value{display:block;font-size:18px;font-weight:600;overflow-wrap:anywhere;}
+  .ci-copy{margin-left:auto;font-size:15px;color:var(--iris);white-space:nowrap;}
+  .contact-item:hover .ci-copy{color:var(--foam);}
+  .ci-copy.copied{color:var(--good);}
+  .work-time{display:flex;gap:12px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--mist);}
+  .work-time svg{font-size:22px;margin-top:1px;}
+  .faq-item{border-top:1px solid var(--line);}
+  .faq-q{width:100%;padding:18px 0;font-size:17px;font-weight:600;line-height:1.35;display:flex;justify-content:space-between;align-items:center;gap:18px;}
+  .faq-q:hover{color:var(--peach);}
+  .faq-chevron{font-size:20px;color:var(--iris);transition:transform .45s var(--spring);}
   .faq-item.open .faq-chevron{transform:rotate(180deg);}
-  .faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease;}
-  .faq-item.open .faq-a{max-height:200px;}
-  .faq-a-inner{padding:0 18px 16px;font-size:13px;color:var(--text-muted);line-height:1.7;}
+  .faq-a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s var(--glide),visibility 0s .4s;}
+  .faq-item.open .faq-a{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .4s var(--glide);}
+  .faq-a-inner{overflow:hidden;font-size:16px;line-height:1.6;color:#ddd2fb;}
+  .faq-a-inner::after{content:'';display:block;height:18px;}
+  .policy{display:flex;flex-direction:column;gap:18px;font-size:16px;color:#ddd2fb;}
+  .policy strong{color:var(--foam);}
+  .policy a{color:var(--peach);}
 
-  /* Курс-попап */
-  .course-modal-img{width:100%;height:160px;border-radius:12px;background:linear-gradient(135deg,rgba(109,40,217,.18),rgba(192,38,211,.08));display:flex;align-items:center;justify-content:center;font-size:52px;margin-bottom:20px;position:relative;overflow:hidden;border:1px solid var(--glass-border);}
-  .course-modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0;}
-  .cmg-item{padding:12px 14px;background:rgba(109,40,217,.08);border:1px solid var(--glass-border);border-radius:10px;}
-  .cmg-label{font-size:10px;color:var(--text-muted);margin-bottom:3px;}
-  .cmg-val{font-size:14px;font-weight:700;}
-  .course-topics{display:flex;flex-direction:column;gap:6px;margin-bottom:20px;}
-  .ct-item{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text-sub);}
-  .ct-item::before{content:'✦';font-size:9px;color:var(--purple-glow);flex-shrink:0;}
-  .btn-enroll{width:100%;padding:13px;border-radius:12px;background:linear-gradient(135deg,var(--purple),var(--pink));border:none;color:#fff;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .25s;}
-  .btn-enroll:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(109,40,217,.45);}
+  .toast{position:fixed;bottom:28px;left:50%;max-width:calc(100vw - 32px);width:max-content;transform:translate(-50%,120px);padding:15px 26px;border-radius:26px;font-size:16px;line-height:1.4;text-align:center;color:#2b1055;background:radial-gradient(120% 160% at 30% 0,#fff0e2,var(--peach) 60%);box-shadow:inset 0 1.5px 1px #fff,0 18px 50px rgba(5,0,30,.6);z-index:900;visibility:hidden;pointer-events:none;transition:transform .6s var(--spring),visibility 0s .6s;}
+  .toast.show{transform:translate(-50%,0);visibility:visible;transition:transform .6s var(--spring);}
 
-  /* Toast уведомление */
-  .toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(16px);background:#0e0819;border:1px solid var(--glass-border);border-radius:12px;padding:12px 22px;font-size:13px;color:var(--text);z-index:900;opacity:0;transition:all .3s;pointer-events:none;white-space:nowrap;}
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-
-  /* АДАПТИВ */
-  @media(max-width:900px){
-    .hero{grid-template-columns:1fr;padding-top:100px;gap:36px;text-align:center;}
-    .hero-desc{max-width:100%;margin-left:auto;margin-right:auto;}
-    .hero-actions{justify-content:center;}
-    .hero-stats{justify-content:center;}
-    .hero-right{display:none;}
-    .courses-grid{grid-template-columns:1fr 1fr;}
-    .two-col{grid-template-columns:1fr;}
-    .why-grid{grid-template-columns:repeat(2,1fr);}
-    .order-grid{grid-template-columns:1fr;gap:32px;}
-    .stats-inner{flex-wrap:wrap;gap:24px;}
-    .stat-div{display:none;}
-    .stat-b{min-width:45%;}
-    .footer-top{flex-direction:column;gap:28px;}
-    .footer-links{flex-wrap:wrap;gap:28px;}
+  /* Адаптив */
+  @media(max-width:1080px){
+    .why-grid{grid-template-columns:1fr 1fr;}
+    .course-card:not(.big){grid-template-columns:1fr;grid-template-rows:170px auto;}
+    .course-card:not(.big) .cc-img{order:0;margin-left:0;min-height:0;}
+    .order-wrap{padding:44px;}
+    .order-grid{gap:40px;}
+    .footer-links{gap:44px;}
+  }
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;grid-template-rows:auto;padding-top:46svh;row-gap:36px;}
+    .hero-right{align-items:stretch;}
+    .jelly-note{position:absolute;top:100px;right:var(--pad);max-width:150px;margin:0;}
+    .main-card{width:100%;max-width:460px;margin:0 auto;}
+    .stats{grid-template-columns:1fr 1fr;row-gap:24px;}
+    .stat-b:nth-child(3){border-left:0;}
+    .two-col,.order-grid{grid-template-columns:1fr;}
+    .courses-grid{grid-template-columns:1fr;grid-template-rows:none;}
+    .course-card.big{grid-row:auto;}
+    .footer-top{flex-direction:column;}
+    .section{padding-top:100px;}
   }
   @media(max-width:600px){
-    nav{padding:0 18px;}
-    .nav-links{display:none;}
-    .hero{padding:88px 18px 52px;}
-    .section{padding:60px 18px;}
-    .stats-band{padding:36px 18px;}
-    .hero-title{font-size:32px;}
-    .courses-grid{grid-template-columns:1fr;}
-    .why-grid{grid-template-columns:1fr 1fr;gap:10px;}
-    .why-card{padding:18px 14px;}
-    .order-wrap{padding:28px 20px;}
-    .form-row{grid-template-columns:1fr;}
-    .footer-links{flex-direction:column;gap:20px;}
-    .stat-n{font-size:32px;}
-    footer{padding:36px 18px 24px;}
+    :root{--pad:16px;}
+    nav{top:10px;}
+    .nav-inner{padding:0 8px 0 16px;height:58px;}
+    .nav-inner .btn-sm{display:none;}
+    .nav-links{gap:0;}
+    .nav-links a{padding:11px 10px;}
+    .logo{font-size:18px;gap:8px;}
+    .logo-mark{width:28px;height:28px;}
+    .btn-lg{width:100%;}
+    .stats{padding:22px 6px;}
+    .stat-b{padding:0 16px;}
+    .stat-l{font-size:14px;}
+    .cc-body,.course-card.big .cc-body{padding:4px 22px 24px;}
+    .pane{padding:26px 22px;}
+    .bar-row{grid-template-columns:86px 1fr 40px;gap:10px;}
+    .cell span{font-size:12.5px;}
+    .why{margin-top:90px;}
+    .why-grid{grid-template-columns:1fr;gap:28px;}
+    .order-wrap{--r:32px;padding:32px 20px;}
+    .form-row{grid-template-columns:1fr;gap:12px;}
+    .modal{padding:26px 20px;border-radius:28px;}
+    .course-modal-img{margin:-26px -20px 20px;height:190px;border-radius:28px 28px 0 0;}
+    .course-modal-grid{grid-template-columns:1fr 1fr;justify-content:stretch;}
+    .modal-title{font-size:26px;}
+    .footer-links{flex-wrap:wrap;gap:32px 48px;}
+    .ci-value{font-size:16px;white-space:nowrap;}
+    .contact-item{gap:12px;}
+    .ci-icon{width:40px;height:40px;font-size:18px;}
+    .ci-copy{font-size:14px;}
+    .jelly-note{max-width:116px;font-size:13px;line-height:1.4;top:104px;}
   }
-  @media(max-width:380px){
-    .hero-title{font-size:28px;}
-    .why-grid{grid-template-columns:1fr;}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;transition-delay:0s!important;}
+    .reveal{transform:none;}
   }
+  .reveal-slot{display:grid;}
+  .big-slot{grid-row:1/3;}
+  @media(max-width:860px){.big-slot{grid-row:auto;}}
 </style>
 </head>
 <body>
 
-<canvas id="bg-canvas"></canvas>
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5.2 5.2L20 6.8"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.2l3 6.6 7.200.8-5.400 4.800 1.500 7.100L12 17.900l-6.300 3.600 1.500-7.100L1.800 9.600 9 8.800z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6.500C9.500 4.800 6.500 4.500 3 4.800v13.700c3.500-.3 6.500 0 9 1.700 2.500-1.700 5.500-2 9-1.700V4.800c-3.500-.3-6.500 0-9 1.700zM12 6.500v13.700"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.300l3.500 2"/></symbol>
+  <symbol id="i-cert" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.500 14L7 21.500l5-2.600 5 2.600L15.500 14"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M4 7.500l8 6 8-6"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M21 4L2.800 11.200l6.200 2.200L18 6.500l-7 8.200v5.100l3-3.600 4.400 3.200z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3.500h3.500l1.800 4.700-2.300 1.700a13 13 0 0 0 6.100 6.100l1.700-2.300 4.700 1.800V19c0 1-.8 1.800-1.800 1.800C10.500 20.500 3.500 13.500 3.200 5.300 3.200 4.300 4 3.500 5 3.500z"/></symbol>
+  <symbol id="i-jelly" viewBox="0 0 24 24"><path d="M3.500 12a8.500 8.500 0 0 1 17 0c-1.400 1.500-2.800 1.500-4.200 0-1.400 1.500-2.900 1.500-4.300 0-1.400 1.500-2.900 1.500-4.300 0-1.400 1.500-2.800 1.500-4.200 0zM7 15.500c1.200 2-1 3.500 0 5.500M12 15.500c1.200 2.400-1 4.200 0 6.500M17 15.500c1.200 2-1 3.500 0 5.500"/></symbol>
+</svg>
 
-<!-- TOAST -->
-<div class="toast" id="toast"></div>
+<div class="rays" aria-hidden="true">
+  <i style="--l:6%;--w:150px;--a:-22deg;--o:.26;--t:11s"></i>
+  <i style="--l:26%;--w:90px;--a:-14deg;--o:.2;--t:14s"></i>
+  <i style="--l:44%;--w:220px;--a:-6deg;--o:.24;--t:17s"></i>
+  <i style="--l:66%;--w:120px;--a:5deg;--o:.28;--t:12s"></i>
+  <i style="--l:84%;--w:190px;--a:14deg;--o:.2;--t:15s"></i>
+</div>
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+<canvas id="jelly-canvas" aria-hidden="true"></canvas>
 
-<!-- ═══════════════════════════════
-     МОДАЛЬНЫЕ ОКНА
-═══════════════════════════════ -->
+<!-- Уведомление -->
+<div class="toast" id="toast" role="status"></div>
+
+<!-- Модальные окна -->
 
 <!-- Курс 1 -->
 <div class="modal-overlay" id="m-course1" onclick="closeModal(this)">
-  <div class="modal" onclick="event.stopPropagation()">
-    <div class="modal-close" onclick="closeModal(document.getElementById('m-course1'))">✕</div>
-    <div class="course-modal-img" style="background:linear-gradient(135deg,rgba(109,40,217,.18),rgba(192,38,211,.08))">
-      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(167,139,250,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.05) 1px,transparent 1px);background-size:20px 20px;"></div>
-      🤖
-    </div>
-    <div class="modal-title">AI Engineer: 0 → Junior</div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="t-course1" onclick="event.stopPropagation()">
+    <button class="modal-close" aria-label="Закрыть" onclick="closeModal(document.getElementById('m-course1'))"><svg class="i"><use href="#i-close"/></svg></button>
+    <div class="course-modal-img"><canvas class="creature" data-creature="nautilus" aria-hidden="true"></canvas></div>
+    <div class="modal-title" id="t-course1">AI Engineer: 0 → Junior</div>
     <div class="modal-sub">Полный путь от Python до первой работы в AI</div>
     <div class="course-modal-grid">
       <div class="cmg-item"><div class="cmg-label">Длительность</div><div class="cmg-val">3 месяца</div></div>
       <div class="cmg-item"><div class="cmg-label">Уроков</div><div class="cmg-val">48 уроков</div></div>
       <div class="cmg-item"><div class="cmg-label">Уровень</div><div class="cmg-val">С нуля</div></div>
-      <div class="cmg-item"><div class="cmg-label">Стоимость</div><div class="cmg-val" style="color:var(--purple-glow)">3</div></div>
+      <div class="cmg-item"><div class="cmg-label">Стоимость</div><div class="cmg-val">380 $</div></div>
     </div>
-    <div style="font-size:11px;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;">Программа курса</div>
-    <div class="course-topics">
-      <div class="ct-item">Python с нуля — синтаксис, структуры данных, ООП</div>
-      <div class="ct-item">Математика для ML — линейная алгебра, статистика</div>
-      <div class="ct-item">Машинное обучение — sklearn, линейные модели, деревья</div>
-      <div class="ct-item">Нейросети — PyTorch, CNN, трансформеры</div>
-      <div class="ct-item">MLOps — Docker, FastAPI, деплой модели в продакшн</div>
-      <div class="ct-item">Финальный проект + помощь с трудоустройством</div>
-    </div>
-    <button class="btn-enroll" onclick="closeModal(document.getElementById('m-course1'));goTo('order')">Записаться — 380 $</button>
+    <div class="topics-title">Программа курса</div>
+    <ul class="course-topics">
+      <li class="ct-item">Python с нуля — синтаксис, структуры данных, ООП</li>
+      <li class="ct-item">Математика для ML — линейная алгебра, статистика</li>
+      <li class="ct-item">Машинное обучение — sklearn, линейные модели, деревья</li>
+      <li class="ct-item">Нейросети — PyTorch, CNN, трансформеры</li>
+      <li class="ct-item">MLOps — Docker, FastAPI, деплой модели в продакшн</li>
+      <li class="ct-item">Финальный проект + помощь с трудоустройством</li>
+    </ul>
+    <button class="btn btn-main btn-enroll" onclick="closeModal(document.getElementById('m-course1'));goTo('order')">Записаться — 380 $</button>
   </div>
 </div>
 
 <!-- Курс 2 -->
 <div class="modal-overlay" id="m-course2" onclick="closeModal(this)">
-  <div class="modal" onclick="event.stopPropagation()">
-    <div class="modal-close" onclick="closeModal(document.getElementById('m-course2'))">✕</div>
-    <div class="course-modal-img" style="background:linear-gradient(135deg,rgba(192,38,211,.12),rgba(109,40,217,.07))">
-      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(167,139,250,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.05) 1px,transparent 1px);background-size:20px 20px;"></div>
-      🧠
-    </div>
-    <div class="modal-title">LLM & Prompt Engineering</div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="t-course2" onclick="event.stopPropagation()">
+    <button class="modal-close" aria-label="Закрыть" onclick="closeModal(document.getElementById('m-course2'))"><svg class="i"><use href="#i-close"/></svg></button>
+    <div class="course-modal-img"><canvas class="creature" data-creature="octopus" aria-hidden="true"></canvas></div>
+    <div class="modal-title" id="t-course2">LLM &amp; Prompt Engineering</div>
     <div class="modal-sub">GPT-4, Claude, Gemini — боевые AI-агенты под реальные задачи</div>
     <div class="course-modal-grid">
       <div class="cmg-item"><div class="cmg-label">Длительность</div><div class="cmg-val">6 недель</div></div>
       <div class="cmg-item"><div class="cmg-label">Уроков</div><div class="cmg-val">32 урока</div></div>
       <div class="cmg-item"><div class="cmg-label">Уровень</div><div class="cmg-val">Средний</div></div>
-      <div class="cmg-item"><div class="cmg-label">Стоимость</div><div class="cmg-val" style="color:var(--purple-glow)">250 $</div></div>
+      <div class="cmg-item"><div class="cmg-label">Стоимость</div><div class="cmg-val">250 $</div></div>
     </div>
-    <div style="font-size:11px;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;">Программа курса</div>
-    <div class="course-topics">
-      <div class="ct-item">Архитектура трансформеров и принципы LLM</div>
-      <div class="ct-item">Prompt Engineering — техники, цепочки мыслей, few-shot</div>
-      <div class="ct-item">RAG-системы — индексация, поиск, генерация</div>
-      <div class="ct-item">AI-агенты — LangChain, AutoGPT, Tool Use</div>
-      <div class="ct-item">Fine-tuning — LoRA, PEFT, работа с Hugging Face</div>
-      <div class="ct-item">Деплой API и интеграция в продукт</div>
-    </div>
-    <button class="btn-enroll" onclick="closeModal(document.getElementById('m-course2'));goTo('order')">Записаться — 250 $</button>
+    <div class="topics-title">Программа курса</div>
+    <ul class="course-topics">
+      <li class="ct-item">Архитектура трансформеров и принципы LLM</li>
+      <li class="ct-item">Prompt Engineering — техники, цепочки мыслей, few-shot</li>
+      <li class="ct-item">RAG-системы — индексация, поиск, генерация</li>
+      <li class="ct-item">AI-агенты — LangChain, AutoGPT, Tool Use</li>
+      <li class="ct-item">Fine-tuning — LoRA, PEFT, работа с Hugging Face</li>
+      <li class="ct-item">Деплой API и интеграция в продукт</li>
+    </ul>
+    <button class="btn btn-main btn-enroll" onclick="closeModal(document.getElementById('m-course2'));goTo('order')">Записаться — 250 $</button>
   </div>
 </div>
 
 <!-- Курс 3 -->
 <div class="modal-overlay" id="m-course3" onclick="closeModal(this)">
-  <div class="modal" onclick="event.stopPropagation()">
-    <div class="modal-close" onclick="closeModal(document.getElementById('m-course3'))">✕</div>
-    <div class="course-modal-img" style="background:linear-gradient(135deg,rgba(99,102,241,.14),rgba(109,40,217,.07))">
-      <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(167,139,250,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.05) 1px,transparent 1px);background-size:20px 20px;"></div>
-      🎨
-    </div>
-    <div class="modal-title">AI для Дизайнеров</div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="t-course3" onclick="event.stopPropagation()">
+    <button class="modal-close" aria-label="Закрыть" onclick="closeModal(document.getElementById('m-course3'))"><svg class="i"><use href="#i-close"/></svg></button>
+    <div class="course-modal-img"><canvas class="creature" data-creature="cuttlefish" aria-hidden="true"></canvas></div>
+    <div class="modal-title" id="t-course3">AI для Дизайнеров</div>
     <div class="modal-sub">Midjourney, Stable Diffusion, Sora — коммерческий контент с AI</div>
     <div class="course-modal-grid">
       <div class="cmg-item"><div class="cmg-label">Длительность</div><div class="cmg-val">4 недели</div></div>
       <div class="cmg-item"><div class="cmg-label">Уроков</div><div class="cmg-val">24 урока</div></div>
       <div class="cmg-item"><div class="cmg-label">Уровень</div><div class="cmg-val">Любой</div></div>
-      <div class="cmg-item"><div class="cmg-label">Стоимость</div><div class="cmg-val" style="color:var(--purple-glow)">190 $</div></div>
+      <div class="cmg-item"><div class="cmg-label">Стоимость</div><div class="cmg-val">190 $</div></div>
     </div>
-    <div style="font-size:11px;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;">Программа курса</div>
-    <div class="course-topics">
-      <div class="ct-item">Midjourney — параметры, стили, коммерческое использование</div>
-      <div class="ct-item">Stable Diffusion — ControlNet, LoRA, локальный запуск</div>
-      <div class="ct-item">Adobe Firefly и Canva AI — быстрый контент для клиентов</div>
-      <div class="ct-item">Sora и видео-генерация — тренды и монетизация</div>
-      <div class="ct-item">Upscaling, inpainting, удаление фона</div>
-      <div class="ct-item">Портфолио и поиск заказчиков через AI-контент</div>
-    </div>
-    <button class="btn-enroll" onclick="closeModal(document.getElementById('m-course3'));goTo('order')">Записаться — 190$</button>
+    <div class="topics-title">Программа курса</div>
+    <ul class="course-topics">
+      <li class="ct-item">Midjourney — параметры, стили, коммерческое использование</li>
+      <li class="ct-item">Stable Diffusion — ControlNet, LoRA, локальный запуск</li>
+      <li class="ct-item">Adobe Firefly и Canva AI — быстрый контент для клиентов</li>
+      <li class="ct-item">Sora и видео-генерация — тренды и монетизация</li>
+      <li class="ct-item">Upscaling, inpainting, удаление фона</li>
+      <li class="ct-item">Портфолио и поиск заказчиков через AI-контент</li>
+    </ul>
+    <button class="btn btn-main btn-enroll" onclick="closeModal(document.getElementById('m-course3'));goTo('order')">Записаться — 190 $</button>
   </div>
 </div>
 
 <!-- Контакты -->
 <div class="modal-overlay" id="m-contacts" onclick="closeModal(this)">
-  <div class="modal" onclick="event.stopPropagation()">
-    <div class="modal-close" onclick="closeModal(document.getElementById('m-contacts'))">✕</div>
-    <div class="modal-title">Контакты</div>
-    <div class="modal-sub">Нажми на контакт чтобы скопировать</div>
-    <div class="contact-item" onclick="copyContact('hello@synthra.ai', this)">
-      <div class="ci-icon" style="background:rgba(109,40,217,.15);">📧</div>
-      <div><div class="ci-label">Email</div><div class="ci-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="48202d242427083b31263c203a29662921">[email&#160;protected]</a></div></div>
-      <div class="ci-copy">Копировать</div>
-    </div>
-    <div class="contact-item" onclick="copyContact('@synthra_ai', this)">
-      <div class="ci-icon" style="background:rgba(0,136,204,.15);">✈️</div>
-      <div><div class="ci-label">Telegram</div><div class="ci-value">@synthra_ai</div></div>
-      <div class="ci-copy">Копировать</div>
-    </div>
-    <div class="contact-item" onclick="copyContact('+7 (999) 000-00-00', this)">
-      <div class="ci-icon" style="background:rgba(34,197,94,.1);">📞</div>
-      <div><div class="ci-label">Телефон</div><div class="ci-value">+7 (999) 000-00-00</div></div>
-      <div class="ci-copy">Копировать</div>
-    </div>
-    <div style="margin-top:16px;padding:13px 15px;background:rgba(109,40,217,.06);border:1px solid var(--glass-border);border-radius:12px;font-size:12px;color:var(--text-muted);line-height:1.6;">
-      ⏰ Режим работы: пн–пт 10:00–19:00 МСК.<br>Обычно отвечаем в течение 1–2 часов.
-    </div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="t-contacts" onclick="event.stopPropagation()">
+    <button class="modal-close" aria-label="Закрыть" onclick="closeModal(document.getElementById('m-contacts'))"><svg class="i"><use href="#i-close"/></svg></button>
+    <div class="modal-title" id="t-contacts">Контакты</div>
+    <div class="modal-sub">Нажми на контакт, чтобы скопировать</div>
+    <button class="contact-item" onclick="copyContact('hello@synthra.ai', this)">
+      <span class="ci-icon"><svg class="i"><use href="#i-mail"/></svg></span>
+      <span class="ci-text"><span class="ci-label">Email</span><span class="ci-value">hello@synthra.ai</span></span>
+      <span class="ci-copy">Копировать</span>
+    </button>
+    <button class="contact-item" onclick="copyContact('@synthra_ai', this)">
+      <span class="ci-icon"><svg class="i"><use href="#i-plane"/></svg></span>
+      <span class="ci-text"><span class="ci-label">Telegram</span><span class="ci-value">@synthra_ai</span></span>
+      <span class="ci-copy">Копировать</span>
+    </button>
+    <button class="contact-item" onclick="copyContact('+7 (999) 000-00-00', this)">
+      <span class="ci-icon"><svg class="i"><use href="#i-phone"/></svg></span>
+      <span class="ci-text"><span class="ci-label">Телефон</span><span class="ci-value">+7 (999) 000-00-00</span></span>
+      <span class="ci-copy">Копировать</span>
+    </button>
+    <div class="work-time"><svg class="i"><use href="#i-clock"/></svg><span>Режим работы: пн–пт 10:00–19:00 МСК.<br>Обычно отвечаем в течение 1–2 часов.</span></div>
   </div>
 </div>
 
 <!-- FAQ -->
 <div class="modal-overlay" id="m-faq" onclick="closeModal(this)">
-  <div class="modal" onclick="event.stopPropagation()" style="max-width:540px;">
-    <div class="modal-close" onclick="closeModal(document.getElementById('m-faq'))">✕</div>
-    <div class="modal-title">Часто задаваемые вопросы</div>
-    <div class="modal-sub" style="margin-bottom:20px;">Ответы на самые популярные вопросы</div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="t-faq" onclick="event.stopPropagation()">
+    <button class="modal-close" aria-label="Закрыть" onclick="closeModal(document.getElementById('m-faq'))"><svg class="i"><use href="#i-close"/></svg></button>
+    <div class="modal-title" id="t-faq">Часто задаваемые вопросы</div>
+    <div class="modal-sub">Ответы на самые популярные вопросы</div>
     <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">Нужен ли опыт программирования? <span class="faq-chevron">▼</span></div>
-      <div class="faq-a"><div class="faq-a-inner">Для курса AI Engineer — нет, начинаем с нуля. Для LLM & Prompt Engineering желателен базовый Python. Для AI для Дизайнеров — никакого опыта в программировании не нужно.</div></div>
+      <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Нужен ли опыт программирования?<svg class="i faq-chevron"><use href="#i-chevron"/></svg></button>
+      <div class="faq-a"><div class="faq-a-inner">Для курса AI Engineer — нет, начинаем с нуля. Для LLM &amp; Prompt Engineering желателен базовый Python. Для AI для Дизайнеров — никакого опыта в программировании не нужно.</div></div>
     </div>
     <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">Как проходит обучение? <span class="faq-chevron">▼</span></div>
+      <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Как проходит обучение?<svg class="i faq-chevron"><use href="#i-chevron"/></svg></button>
       <div class="faq-a"><div class="faq-a-inner">Видеоуроки в личном кабинете + практические задания. Живые созвоны с ментором 2 раза в неделю. Закрытый Telegram-чат с другими студентами и куратором.</div></div>
     </div>
     <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">Что если не успею в срок? <span class="faq-chevron">▼</span></div>
+      <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Что если не успею в срок?<svg class="i faq-chevron"><use href="#i-chevron"/></svg></button>
       <div class="faq-a"><div class="faq-a-inner">Доступ к материалам остаётся навсегда. Ты можешь учиться в своём темпе. Мы не устанавливаем жёстких дедлайнов — важен результат.</div></div>
     </div>
     <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">Есть ли рассрочка? <span class="faq-chevron">▼</span></div>
+      <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Есть ли рассрочка?<svg class="i faq-chevron"><use href="#i-chevron"/></svg></button>
       <div class="faq-a"><div class="faq-a-inner">Да, доступна рассрочка 0% на 6 месяцев через Тинькофф и Сбер. Переплат нет. Оформить можно прямо при записи.</div></div>
     </div>
     <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">Выдаётся ли сертификат? <span class="faq-chevron">▼</span></div>
+      <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Выдаётся ли сертификат?<svg class="i faq-chevron"><use href="#i-chevron"/></svg></button>
       <div class="faq-a"><div class="faq-a-inner">Да, по окончании курса выдаётся именной сертификат Synthra. Его можно добавить в LinkedIn и резюме. Мы также помогаем с оформлением портфолио.</div></div>
     </div>
     <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">Как получить доступ после оплаты? <span class="faq-chevron">▼</span></div>
+      <button class="faq-q" aria-expanded="false" onclick="toggleFaq(this)">Как получить доступ после оплаты?<svg class="i faq-chevron"><use href="#i-chevron"/></svg></button>
       <div class="faq-a"><div class="faq-a-inner">Сразу после оплаты на твой email придёт письмо со ссылкой на личный кабинет. Письмо приходит в течение 5 минут. Если не пришло — проверь папку «Спам» или напиши нам.</div></div>
     </div>
   </div>
@@ -472,150 +529,123 @@
 
 <!-- Политика -->
 <div class="modal-overlay" id="m-policy" onclick="closeModal(this)">
-  <div class="modal" onclick="event.stopPropagation()" style="max-width:540px;">
-    <div class="modal-close" onclick="closeModal(document.getElementById('m-policy'))">✕</div>
-    <div class="modal-title">Политика конфиденциальности</div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="t-policy" onclick="event.stopPropagation()">
+    <button class="modal-close" aria-label="Закрыть" onclick="closeModal(document.getElementById('m-policy'))"><svg class="i"><use href="#i-close"/></svg></button>
+    <div class="modal-title" id="t-policy">Политика конфиденциальности</div>
     <div class="modal-sub">Последнее обновление: январь 2026</div>
-    <div style="font-size:13px;color:var(--text-sub);line-height:1.8;display:flex;flex-direction:column;gap:14px;">
-      <div><strong style="color:var(--text)">1. Сбор данных</strong><br>Мы собираем имя, email и телефон исключительно для обработки заявок на обучение и коммуникации с вами.</div>
-      <div><strong style="color:var(--text)">2. Использование данных</strong><br>Ваши данные не передаются третьим лицам и не используются в рекламных целях без вашего согласия.</div>
-      <div><strong style="color:var(--text)">3. Хранение</strong><br>Данные хранятся на защищённых серверах. Вы можете запросить удаление своих данных в любой момент.</div>
-      <div><strong style="color:var(--text)">4. Cookies</strong><br>Сайт использует cookies для улучшения пользовательского опыта. Продолжая использование, вы соглашаетесь с этим.</div>
-      <div><strong style="color:var(--text)">5. Контакт</strong><br>По вопросам конфиденциальности: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="1078757c7c7f5063697e647862713e7179">[email&#160;protected]</a></div>
+    <div class="policy">
+      <div><strong>1. Сбор данных</strong><br>Мы собираем имя, email и телефон исключительно для обработки заявок на обучение и коммуникации с вами.</div>
+      <div><strong>2. Использование данных</strong><br>Ваши данные не передаются третьим лицам и не используются в рекламных целях без вашего согласия.</div>
+      <div><strong>3. Хранение</strong><br>Данные хранятся на защищённых серверах. Вы можете запросить удаление своих данных в любой момент.</div>
+      <div><strong>4. Cookies</strong><br>Сайт использует cookies для улучшения пользовательского опыта. Продолжая использование, вы соглашаетесь с этим.</div>
+      <div><strong>5. Контакт</strong><br>По вопросам конфиденциальности: <a href="mailto:hello@synthra.ai">hello@synthra.ai</a></div>
     </div>
   </div>
 </div>
 
-<!-- NAV -->
-<nav id="nav">
-  <div class="nav-inner">
-    <!-- ══════════════════════════════════════
-         ЛОГО: замени data-logo-url на свой URL
-         Пример: data-logo-url="https://i.imgur.com/abc.png"
-    ══════════════════════════════════════ -->
+<!-- Навигация -->
+<nav id="nav" aria-label="Основная навигация">
+  <div class="nav-inner glass" data-lens="26" data-blur="5">
+    <!-- Логотип: адрес картинки задаётся в data-logo-url -->
     <a href="#" class="logo" data-logo-url="https://res.cloudinary.com/dhoigqtt0/image/upload/v1772292739/image-Photoroo%D1%83m_28_ot1fwq.png">
-      <div class="logo-mark">
-        <span id="logo-default">✦</span>
-        <img id="logo-img" src="https://res.cloudinary.com/dhoigqtt0/image/upload/v1772292739/image-Photoroo%D1%83m_28_ot1fwq.png" alt="logo" />
-      </div>
-      <span class="logo-text">Syn<span class="sub">thra</span></span>
+      <span class="logo-mark">
+        <span id="logo-default"><svg class="i"><use href="#i-jelly"/></svg></span>
+        <img id="logo-img" src="https://res.cloudinary.com/dhoigqtt0/image/upload/v1772292739/image-Photoroo%D1%83m_28_ot1fwq.png" alt="">
+      </span>
+      <span class="logo-text">Synthra</span>
     </a>
     <ul class="nav-links">
       <li><a href="#courses" onclick="event.preventDefault();goTo('courses')">Курсы</a></li>
       <li><a href="#about" onclick="event.preventDefault();goTo('about')">О нас</a></li>
       <li><a href="#order" onclick="event.preventDefault();goTo('order')">Цены</a></li>
     </ul>
-    <button class="btn-sm btn-filled" onclick="goTo('order')">Начать обучение →</button>
+    <button class="btn btn-main btn-sm" onclick="goTo('order')">Начать обучение</button>
   </div>
 </nav>
 
-<!-- HERO -->
-<section>
-  <div class="hero">
-    <div class="hero-left">
-      <div class="hero-eyebrow"><span class="e-dot"></span>AI-образование нового уровня</div>
-      <h1 class="hero-title">Освой искусство<br><span class="grad">Искусственного интеллекта</span></h1>
-      <p class="hero-desc">Synthra — от основ до боевых проектов. Реальные инженеры, живые менторы, первая работа в AI.</p>
-      <div class="hero-actions">
-        <button class="btn-hero" onclick="goTo('courses')">Выбрать курс →</button>
+<main>
+<!-- Первый экран -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <h1 class="hero-title">Освой искусство искусственного интеллекта</h1>
+    <p class="hero-desc">Synthra — от основ до боевых проектов. Реальные инженеры, живые менторы, первая работа в AI.</p>
+    <div class="hero-actions">
+      <button class="btn btn-main btn-lg" onclick="goTo('courses')">Выбрать курс</button>
+      <div class="online"><span class="online-dot"></span><span><strong id="online-count">—</strong> онлайн сейчас</span></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <p class="jelly-note">У медузы нет мозга, только нервная сеть. Дотронься до неё.</p>
+    <div class="main-card glass" data-lens="44" data-blur="4">
+      <div class="mc-img-area">
+        <span class="mc-img-placeholder" style="display:none"><svg class="i"><use href="#i-jelly"/></svg></span>
+        <img id="card-course-img" src="https://res.cloudinary.com/dhoigqtt0/image/upload/v1772293443/image-2_28_xzezx5.png" alt="Курс AI Engineer" style="display:block;">
+        <div class="mc-img-input-wrap" style="display:none">
+          <input id="card-img-url" type="text" placeholder="Вставь URL картинки..." aria-label="Адрес картинки">
+          <button class="mc-img-btn" onclick="loadCardImage()">Загрузить</button>
+        </div>
       </div>
-      <div class="hero-stats">
-        <div><div class="hst-n">12K+</div><div class="hst-l">Студентов</div></div>
-        <div><div class="hst-n">98%</div><div class="hst-l">Завершают</div></div>
-        <div><div class="hst-n">4.9★</div><div class="hst-l">Рейтинг</div></div>
+      <div class="mc-body">
+        <div class="mc-kind">Популярный курс</div>
+        <div class="mc-title">AI Engineer: 0 → Junior</div>
+        <div class="mc-meta"><span><svg class="i"><use href="#i-book"/></svg>48 уроков</span><span><svg class="i"><use href="#i-clock"/></svg>3 мес.</span><span><svg class="i"><use href="#i-cert"/></svg>Сертификат</span></div>
+        <div class="prog-label"><span>Прогресс</span><b>72%</b></div>
+        <div class="prog-track"><div class="prog-fill"></div></div>
       </div>
     </div>
-    <div class="hero-right">
-      <div class="card-stack">
-        <div class="fl fl-online">
-          <div class="online-dot"></div>
-          <div class="fl-online-txt"><strong id="online-count">—</strong><span>онлайн сейчас</span></div>
-        </div>
-        <div class="main-card">
-          <div class="mc-badge">⚡ Популярный</div>
-          <div class="mc-img-area">
-            <div class="grid-bg"></div>
-            <span class="mc-img-placeholder" style="display:none">🤖</span>
-            <img id="card-course-img" src="https://res.cloudinary.com/dhoigqtt0/image/upload/v1772293443/image-2_28_xzezx5.png" alt="course" style="display:block;" />
-            <div class="mc-img-input-wrap" style="display:none">
-              <input id="card-img-url" type="text" placeholder="Вставь URL картинки..." />
-              <button class="mc-img-btn" onclick="loadCardImage()">↑</button>
+  </div>
+  <div class="stats glass" data-lens="40" data-blur="6">
+    <div class="stat-b"><div class="stat-n">12K+</div><div class="stat-l">студентов по всему миру</div></div>
+    <div class="stat-b"><div class="stat-n">8</div><div class="stat-l">авторских курсов</div></div>
+    <div class="stat-b"><div class="stat-n">98%</div><div class="stat-l">завершают обучение</div></div>
+    <div class="stat-b"><div class="stat-n">4.9<svg class="i"><use href="#i-star"/></svg></div><div class="stat-l">средний рейтинг, 2&nbsp;400&nbsp;отзывов</div></div>
+  </div>
+</section>
+
+<!-- Курсы -->
+<section class="section" id="courses">
+  <div class="wrap">
+    <div class="sec-head"><h2 class="sec-title">Выбери свой AI-путь</h2></div>
+    <div class="courses-grid">
+      <div class="reveal-slot big-slot reveal" style="--tilt:-1.4deg">
+        <div class="course-card big glass" onclick="openModal('m-course1')">
+          <div class="cc-img"><canvas class="creature" data-creature="nautilus" aria-hidden="true"></canvas></div>
+          <div class="cc-body">
+            <div class="cc-tags"><span>Хит</span><span>С нуля</span></div>
+            <h3 class="cc-name">AI Engineer: 0 → Junior</h3>
+            <p class="cc-desc">Python, ML, нейросети, деплой. Полный путь до первой работы в AI.</p>
+            <div class="cc-foot">
+              <div><div class="cc-price">380 $</div><div class="cc-info">3 мес, 48 уроков</div></div>
+              <button class="btn btn-main btn-lg" onclick="event.stopPropagation();openModal('m-course1')">Подробнее</button>
             </div>
           </div>
-          <div class="mc-title">AI Engineer: 0 → Junior</div>
-          <div class="mc-meta"><span>📚 48 уроков</span><span>⏱ 3 мес.</span><span>🎓 Сертификат</span></div>
-          <div class="prog-label"><span>Прогресс</span><span style="color:var(--purple-glow)">72%</span></div>
-          <div class="prog-track"><div class="prog-fill"></div></div>
-        </div>
-        <div class="fl fl-rating">
-          <div class="fl-stars">★★★★★</div>
-          <div class="fl-rn">4.9</div>
-          <div class="fl-rl">2 400 отзывов</div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- STATS -->
-<div class="stats-band reveal">
-  <div class="stats-inner">
-    <div class="stat-b"><div class="stat-n">12K+</div><div class="stat-l">Студентов по всему миру</div></div>
-    <div class="stat-div"></div>
-    <div class="stat-b"><div class="stat-n">8</div><div class="stat-l">Авторских курсов</div></div>
-    <div class="stat-div"></div>
-    <div class="stat-b"><div class="stat-n">98%</div><div class="stat-l">Завершают обучение</div></div>
-    <div class="stat-div"></div>
-    <div class="stat-b"><div class="stat-n">4.9★</div><div class="stat-l">Средний рейтинг</div></div>
-  </div>
-</div>
-
-<!-- COURSES -->
-<section class="section reveal" id="courses">
-  <div class="wrap">
-    <div class="sec-head">
-      <div><div class="sec-eye">Программы обучения</div><h2 class="sec-title">Выбери свой <span class="g">AI-путь</span></h2></div>
-    </div>
-    <div class="courses-grid">
-      <div class="course-card" style="cursor:pointer" onclick="openModal('m-course1')">
-        <div class="cc-img" style="background:linear-gradient(135deg,rgba(109,40,217,.16),rgba(192,38,211,.07))">
-          <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(167,139,250,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.05) 1px,transparent 1px);background-size:20px 20px;"></div>🤖
-        </div>
-        <div class="cc-body">
-          <div class="cc-tags"><span class="cc-tag t-p">Хит</span><span class="cc-tag t-k">С нуля</span></div>
-          <div class="cc-name">AI Engineer: 0 → Junior</div>
-          <div class="cc-desc">Python, ML, нейросети, деплой. Полный путь до первой работы в AI.</div>
-          <div class="cc-foot">
-            <div><div class="cc-price">380 $</div><div class="cc-info">3 мес · 48 уроков</div></div>
-            <button class="btn-cc" onclick="event.stopPropagation();openModal('m-course1')">Подробнее</button>
+      <div class="reveal-slot reveal" style="--tilt:1.6deg">
+        <div class="course-card glass" onclick="openModal('m-course2')">
+          <div class="cc-img"><canvas class="creature" data-creature="octopus" aria-hidden="true"></canvas></div>
+          <div class="cc-body">
+            <div class="cc-tags"><span>Продвинутый</span></div>
+            <h3 class="cc-name">LLM &amp; Prompt Engineering</h3>
+            <p class="cc-desc">GPT-4, Claude, Gemini, RAG-системы и боевые AI-агенты.</p>
+            <div class="cc-foot">
+              <div><div class="cc-price">250 $</div><div class="cc-info">6 нед, 32 урока</div></div>
+              <button class="btn btn-glass btn-sm" onclick="event.stopPropagation();openModal('m-course2')">Подробнее</button>
+            </div>
           </div>
         </div>
       </div>
-      <div class="course-card" style="cursor:pointer" onclick="openModal('m-course2')">
-        <div class="cc-img" style="background:linear-gradient(135deg,rgba(192,38,211,.12),rgba(109,40,217,.07))">
-          <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(167,139,250,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.05) 1px,transparent 1px);background-size:20px 20px;"></div>🧠
-        </div>
-        <div class="cc-body">
-          <div class="cc-tags"><span class="cc-tag t-p">Продвинутый</span></div>
-          <div class="cc-name">LLM & Prompt Engineering</div>
-          <div class="cc-desc">GPT-4, Claude, Gemini, RAG-системы и боевые AI-агенты.</div>
-          <div class="cc-foot">
-            <div><div class="cc-price">250 $</div><div class="cc-info">6 нед · 32 урока</div></div>
-            <button class="btn-cc" onclick="event.stopPropagation();openModal('m-course2')">Подробнее</button>
-          </div>
-        </div>
-      </div>
-      <div class="course-card" style="cursor:pointer" onclick="openModal('m-course3')">
-        <div class="cc-img" style="background:linear-gradient(135deg,rgba(99,102,241,.14),rgba(109,40,217,.07))">
-          <div style="position:absolute;inset:0;background-image:linear-gradient(rgba(167,139,250,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(167,139,250,.05) 1px,transparent 1px);background-size:20px 20px;"></div>🎨
-        </div>
-        <div class="cc-body">
-          <div class="cc-tags"><span class="cc-tag t-k">Новинка</span></div>
-          <div class="cc-name">AI для Дизайнеров</div>
-          <div class="cc-desc">Midjourney, Stable Diffusion, Sora — коммерческий контент с AI.</div>
-          <div class="cc-foot">
-            <div><div class="cc-price">190 $</div><div class="cc-info">4 нед · 24 урока</div></div>
-            <button class="btn-cc" onclick="event.stopPropagation();openModal('m-course3')">Подробнее</button>
+      <div class="reveal-slot reveal" style="--tilt:-1deg">
+        <div class="course-card glass" onclick="openModal('m-course3')">
+          <div class="cc-img"><canvas class="creature" data-creature="cuttlefish" aria-hidden="true"></canvas></div>
+          <div class="cc-body">
+            <div class="cc-tags"><span>Новинка</span></div>
+            <h3 class="cc-name">AI для Дизайнеров</h3>
+            <p class="cc-desc">Midjourney, Stable Diffusion, Sora — коммерческий контент с AI.</p>
+            <div class="cc-foot">
+              <div><div class="cc-price">190 $</div><div class="cc-info">4 нед, 24 урока</div></div>
+              <button class="btn btn-glass btn-sm" onclick="event.stopPropagation();openModal('m-course3')">Подробнее</button>
+            </div>
           </div>
         </div>
       </div>
@@ -623,216 +653,785 @@
   </div>
 </section>
 
-<!-- ABOUT + CHART -->
-<section class="section reveal" id="about">
+<!-- О школе -->
+<section class="section" id="about">
   <div class="wrap">
-    <div class="sec-head">
-      <div><div class="sec-eye">Статистика и команда</div><h2 class="sec-title">Данные говорят <span class="g">сами за себя</span></h2></div>
-    </div>
+    <div class="sec-head"><h2 class="sec-title">Данные говорят сами за себя</h2></div>
     <div class="two-col">
-      <div class="glass-card">
-        <div class="chart-header">
-          <div><div class="ch-title">Распределение студентов</div><div class="ch-sub">по направлениям 2026</div></div>
-          <span class="ch-badge">Live</span>
+      <div class="pane glass reveal" style="--tilt:1.2deg">
+        <h3 class="ch-title">Распределение студентов</h3>
+        <div class="ch-sub">по направлениям, 2026</div>
+        <!-- Площадь пузыря пропорциональна доле студентов -->
+        <div class="cells">
+          <div class="cell" style="left:1%;top:16%;width:44%;--tint:rgba(150,112,255,.75);--t:9s"><b>42%</b><span>AI Engineer</span></div>
+          <div class="cell" style="left:46%;top:0;width:37.8%;--tint:rgba(238,155,255,.65);--t:11s"><b>31%</b><span>LLM &amp; Prompting</span></div>
+          <div class="cell" style="left:56%;top:51.500%;width:35.3%;--tint:rgba(255,196,155,.65);--t:10s"><b>27%</b><span>AI Design</span></div>
         </div>
-        <div class="donut-wrap">
-          <svg width="110" height="110" viewBox="0 0 110 110" style="flex-shrink:0">
-            <circle cx="55" cy="55" r="40" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="14"/>
-            <circle cx="55" cy="55" r="40" fill="none" stroke="url(#dg1)" stroke-width="14" stroke-dasharray="105.6 145.4" stroke-dashoffset="0" stroke-linecap="round"/>
-            <circle cx="55" cy="55" r="40" fill="none" stroke="url(#dg2)" stroke-width="14" stroke-dasharray="77.9 173.1" stroke-dashoffset="-108" stroke-linecap="round"/>
-            <circle cx="55" cy="55" r="40" fill="none" stroke="url(#dg3)" stroke-width="14" stroke-dasharray="67.9 183.1" stroke-dashoffset="-189" stroke-linecap="round"/>
-            <defs>
-              <linearGradient id="dg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#6d28d9"/><stop offset="100%" stop-color="#a78bfa"/></linearGradient>
-              <linearGradient id="dg2" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#c026d3"/><stop offset="100%" stop-color="#e879f9"/></linearGradient>
-              <linearGradient id="dg3" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#818cf8"/></linearGradient>
-            </defs>
-            <text x="55" y="51" text-anchor="middle" fill="#ede9fe" font-size="13" font-family="Outfit,sans-serif" font-weight="700">12K+</text>
-            <text x="55" y="64" text-anchor="middle" fill="#6b5f85" font-size="8" font-family="Outfit,sans-serif">студентов</text>
-          </svg>
-          <div class="donut-legend">
-            <div class="dl-item"><div class="dl-dot" style="background:#a78bfa"></div><span class="dl-name">AI Engineer</span><span class="dl-val">42%</span></div>
-            <div class="dl-item"><div class="dl-dot" style="background:#e879f9"></div><span class="dl-name">LLM & Prompting</span><span class="dl-val">31%</span></div>
-            <div class="dl-item"><div class="dl-dot" style="background:#818cf8"></div><span class="dl-name">AI Design</span><span class="dl-val">27%</span></div>
-          </div>
-        </div>
-        <div style="font-size:10px;color:var(--text-muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;">Рейтинг курсов</div>
+        <div class="bars-title">Рейтинг курсов</div>
         <div class="bar-chart">
-          <div class="bar-row"><span class="bar-lbl">AI Engineer</span><div class="bar-track"><div class="bar-fill" style="width:96%"></div></div><span class="bar-val">96%</span></div>
-          <div class="bar-row"><span class="bar-lbl">LLM</span><div class="bar-track"><div class="bar-fill" style="width:84%"></div></div><span class="bar-val">84%</span></div>
-          <div class="bar-row"><span class="bar-lbl">AI Design</span><div class="bar-track"><div class="bar-fill" style="width:71%"></div></div><span class="bar-val">71%</span></div>
+          <div class="bar-row"><span>AI Engineer</span><div class="bar-track"><div class="bar-fill" style="width:96%"></div></div><span class="bar-val">96%</span></div>
+          <div class="bar-row"><span>LLM</span><div class="bar-track"><div class="bar-fill" style="width:84%"></div></div><span class="bar-val">84%</span></div>
+          <div class="bar-row"><span>AI Design</span><div class="bar-track"><div class="bar-fill" style="width:71%"></div></div><span class="bar-val">71%</span></div>
         </div>
       </div>
-      <div class="glass-card about-card">
-        <div class="about-hdr">
-          <div class="about-icon">🏛️</div>
-          <div><div class="about-ttl">О Synthra</div><div class="about-sub">Основана в 2022 · Дубай</div></div>
-        </div>
-        <p class="about-text">Мы — команда инженеров и исследователей, которые строили AI-системы в Яндексе, Сбере и международных стартапах. Synthra создана чтобы сделать качественное AI-образование доступным каждому.</p>
-        <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="pane glass about-card reveal" style="--tilt:-1.2deg">
+        <div><h3 class="ch-title">О Synthra</h3><div class="ch-sub">Основана в 2022 году, Дубай</div></div>
+        <p class="about-text">Мы — команда инженеров и исследователей, которые строили AI-системы в Яндексе, Сбере и международных стартапах. Synthra создана, чтобы сделать качественное AI-образование доступным каждому.</p>
+        <div class="team">
           <div class="team-member" data-avatar="https://res.cloudinary.com/dhoigqtt0/image/upload/v1772292739/%D0%B4%D0%B8%D1%80_gk1svg.png">
-            <div class="tm-av-wrap"><div class="tm-av" style="background:linear-gradient(135deg,#6d28d9,#a78bfa)">ИВ</div><img class="tm-av-img" src="https://res.cloudinary.com/dhoigqtt0/image/upload/v1772292739/%D0%B4%D0%B8%D1%80_gk1svg.png" alt="Иван Волков"/></div>
-            <div><div class="tm-name">Иван Волков</div><div class="tm-role">ex-Yandex ML · Основатель</div></div>
+            <div class="tm-av-wrap"><div class="tm-av" style="background:linear-gradient(135deg,#6d3bff,#a68bff)">ИВ</div><img class="tm-av-img" src="https://res.cloudinary.com/dhoigqtt0/image/upload/v1772292739/%D0%B4%D0%B8%D1%80_gk1svg.png" alt="Иван Волков"></div>
+            <div><div class="tm-name">Иван Волков</div><div class="tm-role">ex-Yandex ML, основатель</div></div>
             <div class="tm-badge">Founder</div>
           </div>
           <div class="team-member" data-avatar="https://res.cloudinary.com/dhoigqtt0/image/upload/v1772292744/%D0%BC%D0%B5%D0%BD_ymrevf.png">
-            <div class="tm-av-wrap"><div class="tm-av" style="background:linear-gradient(135deg,#c026d3,#e879f9)">АС</div><img class="tm-av-img" src="https://res.cloudinary.com/dhoigqtt0/image/upload/v1772292744/%D0%BC%D0%B5%D0%BD_ymrevf.png" alt="Анна Смирнова"/></div>
-            <div><div class="tm-name">Анна Смирнова</div><div class="tm-role">ex-Sber AI · Lead Instructor</div></div>
+            <div class="tm-av-wrap"><div class="tm-av" style="background:linear-gradient(135deg,#b13be0,#ee9bff)">АС</div><img class="tm-av-img" src="https://res.cloudinary.com/dhoigqtt0/image/upload/v1772292744/%D0%BC%D0%B5%D0%BD_ymrevf.png" alt="Анна Смирнова"></div>
+            <div><div class="tm-name">Анна Смирнова</div><div class="tm-role">ex-Sber AI, Lead Instructor</div></div>
             <div class="tm-badge">Mentor</div>
           </div>
           <div class="team-member" data-avatar="https://res.cloudinary.com/dhoigqtt0/image/upload/v1772292739/%D0%B2%D1%83%D0%BC_dxdixt.png">
-            <div class="tm-av-wrap"><div class="tm-av" style="background:linear-gradient(135deg,#4f46e5,#818cf8)">КП</div><img class="tm-av-img" src="https://res.cloudinary.com/dhoigqtt0/image/upload/v1772292739/%D0%B2%D1%83%D0%BC_dxdixt.png" alt="Кирилл Попов"/></div>
+            <div class="tm-av-wrap"><div class="tm-av" style="background:linear-gradient(135deg,#4a3fe6,#8f9bff)">КП</div><img class="tm-av-img" src="https://res.cloudinary.com/dhoigqtt0/image/upload/v1772292739/%D0%B2%D1%83%D0%BC_dxdixt.png" alt="Кирилл Попов"></div>
             <div><div class="tm-name">Кирилл Попов</div><div class="tm-role">LLM Research Engineer</div></div>
             <div class="tm-badge">Mentor</div>
           </div>
         </div>
       </div>
     </div>
-    <div style="margin-top:20px;">
-      <div class="sec-eye" style="margin-bottom:8px;">Почему именно мы</div>
-      <h2 class="sec-title">Наши <span class="g">преимущества</span></h2>
+
+    <div class="why" id="why">
+      <h2 class="sec-title">Наши преимущества</h2>
+      <svg class="nerve" viewBox="0 0 1200 70" preserveAspectRatio="none" aria-hidden="true">
+        <path class="n-base" pathLength="100" d="M0 40C60 8 110 66 180 42S290 12 360 36s120 30 190 4 130-24 190 4 120 26 190 0 140-22 270 2"/>
+        <path class="n-pulse" pathLength="100" d="M0 40C60 8 110 66 180 42S290 12 360 36s120 30 190 4 130-24 190 4 120 26 190 0 140-22 270 2"/>
+      </svg>
       <div class="why-grid">
-        <div class="why-card"><span class="why-ic">🎯</span><div class="why-title">Практика с первого дня</div><div class="why-text">Каждый урок — реальный проект. Никакой теории без применения, только боевые кейсы.</div></div>
-        <div class="why-card"><span class="why-ic">👨‍💻</span><div class="why-title">Менторы из индустрии</div><div class="why-text">Живые code review, разборы проектов и Q&A с Senior-инженерами из Яндекса, Сбера, зарубежных AI-компаний.</div></div>
-        <div class="why-card"><span class="why-ic">🚀</span><div class="why-title">Работа после обучения</div><div class="why-text">HR-партнёры, карьерные консультации и помощь в подготовке к собеседованиям включены в каждый курс.</div></div>
-        <div class="why-card"><span class="why-ic">🔄</span><div class="why-title">Всегда актуально</div><div class="why-text">Программа обновляется каждый квартал. Доступ к новым материалам навсегда — без доплат.</div></div>
+        <div class="why-card"><h3 class="why-title">Практика с первого дня</h3><p class="why-text">Каждый урок — реальный проект. Никакой теории без применения, только боевые кейсы.</p></div>
+        <div class="why-card"><h3 class="why-title">Менторы из индустрии</h3><p class="why-text">Живые code review, разборы проектов и Q&amp;A с Senior-инженерами из Яндекса, Сбера, зарубежных AI-компаний.</p></div>
+        <div class="why-card"><h3 class="why-title">Работа после обучения</h3><p class="why-text">HR-партнёры, карьерные консультации и помощь в подготовке к собеседованиям включены в каждый курс.</p></div>
+        <div class="why-card"><h3 class="why-title">Всегда актуально</h3><p class="why-text">Программа обновляется каждый квартал. Доступ к новым материалам навсегда — без доплат.</p></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ORDER -->
-<section class="section" id="order" style="padding-top:0">
-  <div class="order-wrap reveal">
-    <div class="order-grid">
-      <div class="order-left">
-        <div class="sec-eye">Записаться</div>
-        <h2 class="sec-title">Начни свой<br><span class="g">AI Journey</span></h2>
-        <p>Заполни форму — ответим в течение часа, поможем выбрать курс и договоримся об удобном старте.</p>
-        <div class="perks">
-          <div class="perk"><div class="perk-ic">✓</div>Пробный урок бесплатно</div>
-          <div class="perk"><div class="perk-ic">✓</div>Рассрочка 0% на 6 месяцев</div>
-          <div class="perk"><div class="perk-ic">✓</div>Доступ к материалам навсегда</div>
-          <div class="perk"><div class="perk-ic">✓</div>Возврат денег в течение 14 дней</div>
-        </div>
-      </div>
-      <div>
-        <div class="order-form" id="order-form">
-          <div class="form-row">
-            <div class="fg"><label class="fl-lbl">Имя</label><input type="text" class="fi" id="f-name" placeholder="Алексей" oninput="validateName(this)"/><span class="field-hint" id="h-name"></span></div>
-            <div class="fg"><label class="fl-lbl">Фамилия</label><input type="text" class="fi" id="f-lname" placeholder="Иванов" oninput="validateName(this)"/><span class="field-hint" id="h-lname"></span></div>
+<!-- Запись -->
+<section class="section" id="order">
+  <div class="wrap">
+    <div class="order-wrap glass reveal" data-lens="56" data-blur="9" style="--tilt:.6deg">
+      <div class="order-grid">
+        <div class="order-left">
+          <h2 class="sec-title">Начни свой AI Journey</h2>
+          <p>Заполни форму — ответим в течение часа, поможем выбрать курс и договоримся об удобном старте.</p>
+          <div class="perks">
+            <div class="perk"><svg class="i"><use href="#i-check"/></svg>Пробный урок бесплатно</div>
+            <div class="perk"><svg class="i"><use href="#i-check"/></svg>Рассрочка 0% на 6 месяцев</div>
+            <div class="perk"><svg class="i"><use href="#i-check"/></svg>Доступ к материалам навсегда</div>
+            <div class="perk"><svg class="i"><use href="#i-check"/></svg>Возврат денег в течение 14 дней</div>
           </div>
-          <div class="fg"><label class="fl-lbl">Email</label><input type="text" class="fi" id="f-email" placeholder="alex@example.com" oninput="validateEmail(this)"/><span class="field-hint" id="h-email"></span></div>
-          <div class="fg"><label class="fl-lbl">Телефон</label><input type="text" class="fi" id="f-phone" placeholder="+7 (999) 000-00-00" oninput="validatePhone(this)"/><span class="field-hint" id="h-phone"></span></div>
-          <div class="fg"><label class="fl-lbl">Курс</label>
-            <select class="fi" id="f-course">
-              <option value="">Выбери направление</option>
-              <option>AI Engineer: 0 → Junior — 380 $</option>
-              <option>LLM & Prompt Engineering — 250 $</option>
-              <option>AI для Дизайнеров — 190 $</option>
-              <option>Помогите выбрать</option>
-            </select>
-          </div>
-          <div class="mail-note"><span style="font-size:16px;flex-shrink:0;margin-top:1px;">📩</span><span>После оплаты на твой email придёт письмо со ссылкой на личный кабинет и все материалы курса — обычно в течение 5 минут.</span></div>
-          <button class="btn-submit" onclick="submitForm()">Записаться на курс ✦</button>
-          <p class="form-note">Нажимая кнопку, ты соглашаешься с политикой конфиденциальности.</p>
+          <div class="mail-note"><svg class="i"><use href="#i-mail"/></svg><span>После оплаты на твой email придёт письмо со ссылкой на личный кабинет и все материалы курса — обычно в течение 5 минут.</span></div>
         </div>
-        <div class="success-msg" id="ok-msg">
-          <h3>✅ Заявка принята!</h3>
-          <p>Мы свяжемся с тобой в течение часа.<br>Проверь почту — там уже письмо с деталями.</p>
+        <div>
+          <div class="order-form" id="order-form">
+            <div class="form-row">
+              <div class="fg"><label class="fl-lbl" for="f-name">Имя</label><input type="text" class="fi" id="f-name" placeholder="Алексей" autocomplete="given-name" oninput="validateName(this)"><span class="field-hint" id="h-name"></span></div>
+              <div class="fg"><label class="fl-lbl" for="f-lname">Фамилия</label><input type="text" class="fi" id="f-lname" placeholder="Иванов" autocomplete="family-name" oninput="validateName(this)"><span class="field-hint" id="h-lname"></span></div>
+            </div>
+            <div class="fg"><label class="fl-lbl" for="f-email">Email</label><input type="text" class="fi" id="f-email" placeholder="alex@example.com" inputmode="email" autocomplete="email" oninput="validateEmail(this)"><span class="field-hint" id="h-email"></span></div>
+            <div class="fg"><label class="fl-lbl" for="f-phone">Телефон</label><input type="text" class="fi" id="f-phone" placeholder="+7 (999) 000-00-00" inputmode="tel" autocomplete="tel" oninput="validatePhone(this)"><span class="field-hint" id="h-phone"></span></div>
+            <div class="fg"><label class="fl-lbl" for="f-course">Курс</label>
+              <div class="sel">
+                <select class="fi" id="f-course">
+                  <option value="">Выбери направление</option>
+                  <option>AI Engineer: 0 → Junior — 380 $</option>
+                  <option>LLM &amp; Prompt Engineering — 250 $</option>
+                  <option>AI для Дизайнеров — 190 $</option>
+                  <option>Помогите выбрать</option>
+                </select>
+                <svg class="i"><use href="#i-chevron"/></svg>
+              </div>
+            </div>
+            <button class="btn btn-main btn-submit" onclick="submitForm()">Записаться на курс</button>
+            <p class="form-note">Нажимая кнопку, ты соглашаешься с политикой конфиденциальности.</p>
+          </div>
+          <div class="success-msg" id="ok-msg" role="status">
+            <h3>Заявка принята!</h3>
+            <p>Мы свяжемся с тобой в течение часа.<br>Проверь почту — там уже письмо с деталями.</p>
+          </div>
         </div>
       </div>
     </div>
   </div>
 </section>
+</main>
 
-<!-- FOOTER -->
-<footer>
+<!-- Подвал -->
+<footer id="footer">
+  <canvas id="seabed" aria-hidden="true"></canvas>
   <div class="footer-inner">
     <div class="footer-top">
       <div>
-        <div class="logo"><div class="logo-mark" style="pointer-events:none"><span>✦</span></div><span class="logo-text">Syn<span class="sub">thra</span></span></div>
+        <div class="logo"><span class="logo-mark"><svg class="i"><use href="#i-jelly"/></svg></span><span class="logo-text">Synthra</span></div>
         <p class="footer-desc">AI-образование нового поколения. Строим карьеры в искусственном интеллекте.</p>
       </div>
       <div class="footer-links">
         <div class="fc">
           <h4>Курсы</h4>
-          <!-- Клик открывает карточку курса -->
-          <a onclick="openModal('m-course1')">AI Engineer</a>
-          <a onclick="openModal('m-course2')">LLM & Prompting</a>
-          <a onclick="openModal('m-course3')">AI Design</a>
+          <button onclick="openModal('m-course1')">AI Engineer</button>
+          <button onclick="openModal('m-course2')">LLM &amp; Prompting</button>
+          <button onclick="openModal('m-course3')">AI Design</button>
         </div>
         <div class="fc">
           <h4>Компания</h4>
           <a href="#about" onclick="event.preventDefault();goTo('about')">О нас</a>
-          <!-- Блог = секция со статистикой -->
+          <!-- Блог ведёт в секцию со статистикой -->
           <a href="#about" onclick="event.preventDefault();goTo('about')">Блог</a>
-          <!-- Контакты = попап -->
-          <a onclick="openModal('m-contacts')">Контакты</a>
+          <button onclick="openModal('m-contacts')">Контакты</button>
         </div>
         <div class="fc">
           <h4>Помощь</h4>
-          <a onclick="openModal('m-faq')">FAQ</a>
-          <!-- Telegram = временно недоступен -->
-          <a onclick="showToast('✈️ Telegram временно недоступен. Напишите нам на email.')">Telegram</a>
-          <a onclick="openModal('m-policy')">Политика</a>
+          <button onclick="openModal('m-faq')">FAQ</button>
+          <button onclick="showToast('Telegram временно недоступен. Напишите нам на email.')">Telegram</button>
+          <button onclick="openModal('m-policy')">Политика</button>
         </div>
       </div>
     </div>
     <div class="footer-bottom">
       <span>© 2026 Synthra. Все права защищены.</span>
-      <span>Сделано с ✦ для будущих AI-инженеров</span>
+      <span>Сделано для будущих AI-инженеров</span>
     </div>
   </div>
 </footer>
 
-<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
-/* ── BG CANVAS ── */
+<script>
+const calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const mouse={x:-9999,y:-9999,seen:0};
+window.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.seen=performance.now();},{passive:true});
+document.addEventListener('pointerleave',()=>{mouse.x=-9999;mouse.y=-9999;});
+window.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'){mouse.x=-9999;mouse.y=-9999;}});
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const smooth=(a,b,v)=>{const t=clamp((v-a)/(b-a),0,1);return t*t*(3-2*t);};
+
+/* ── Дальний план: свечение, планктон, стая рыб ── */
 const canvas=document.getElementById('bg-canvas'),ctx=canvas.getContext('2d');
 let W,H;
 function resize(){W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight;}
 resize();window.addEventListener('resize',resize);
-const orbs=[{x:.5,y:-.05,rx:640,ry:420,c:'rgba(109,40,217,.26)',ph:0,sp:.0007},{x:.1,y:.45,rx:320,ry:280,c:'rgba(192,38,211,.09)',ph:2,sp:.0011},{x:.88,y:.65,rx:260,ry:240,c:'rgba(99,102,241,.09)',ph:4,sp:.0009}];
-class P{constructor(){this.reset();this.y=Math.random()*H;this.a=Math.random()*.2;}reset(){this.x=Math.random()*W;this.y=H+10;this.r=Math.random()*1.1+.3;this.vy=-(Math.random()*.35+.08);this.vx=(Math.random()-.5)*.18;this.a=0;this.ma=Math.random()*.3+.08;this.life=0;this.ml=Math.random()*420+180;}update(){this.x+=this.vx;this.y+=this.vy;this.life++;const t=this.life/this.ml;this.a=t<.2?(t/.2)*this.ma:t>.8?((1-t)/.2)*this.ma:this.ma;if(this.life>this.ml)this.reset();}draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=`rgba(167,139,250,${this.a})`;ctx.fill();}}
+const orbs=[{x:.5,y:-.05,rx:640,ry:420,c:'rgba(140,96,255,.22)',ph:0,sp:.0007},{x:.1,y:.45,rx:320,ry:280,c:'rgba(238,130,255,.10)',ph:2,sp:.0011},{x:.88,y:.65,rx:260,ry:240,c:'rgba(110,120,255,.12)',ph:4,sp:.0009}];
+class P{
+  constructor(){this.reset();this.y=Math.random()*H;this.a=Math.random()*.2;}
+  reset(){this.x=Math.random()*W;this.y=H+10;this.r=Math.random()*1.6+.4;this.vy=-(Math.random()*.35+.08);this.vx=(Math.random()-.5)*.18;this.px=0;this.py=0;this.a=0;this.ma=Math.random()*.5+.14;this.life=0;this.ml=Math.random()*420+180;}
+  update(){
+    const dx=this.x-mouse.x,dy=this.y-mouse.y,d2=dx*dx+dy*dy;
+    if(d2<16900){const d=Math.sqrt(d2)||1,f=(1-d/130)*.35;this.px+=dx/d*f;this.py+=dy/d*f;}
+    this.px*=.95;this.py*=.95;
+    this.x+=this.vx+this.px;this.y+=this.vy+this.py;this.life++;
+    const t=this.life/this.ml;
+    this.a=t<.2?(t/.2)*this.ma:t>.8?((1-t)/.2)*this.ma:this.ma;
+    if(this.life>this.ml)this.reset();
+  }
+  draw(){ctx.beginPath();ctx.arc(this.x,this.y,this.r,0,Math.PI*2);ctx.fillStyle=`rgba(214,196,255,${this.a})`;ctx.fill();}
+}
 const parts=Array.from({length:75},()=>new P());
-function frame(t){ctx.clearRect(0,0,W,H);orbs.forEach(o=>{const cx=o.x*W+Math.sin(t*.0007*o.sp/.0007+o.ph)*28,cy=o.y*H+Math.cos(t*.0007*o.sp/.0007*1.2+o.ph)*18,g=ctx.createRadialGradient(cx,cy,0,cx,cy,o.rx);g.addColorStop(0,o.c);g.addColorStop(1,'transparent');ctx.save();ctx.scale(1,o.ry/o.rx);ctx.beginPath();ctx.arc(cx,cy*(o.rx/o.ry),o.rx,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.restore();});parts.forEach(p=>{p.update();p.draw();});requestAnimationFrame(frame);}
-requestAnimationFrame(frame);
 
-/* ── ONLINE COUNTER ── */
+/* Стая держится вместе по трём правилам: расстояние, общий курс, центр. От курсора уплывает */
+class Fish{
+  constructor(i){this.x=W*(.1+Math.random()*.35);this.y=H*(.55+Math.random()*.25);const a=Math.random()*6.28;this.vx=Math.cos(a);this.vy=Math.sin(a)*.4;this.s=5+Math.random()*6;this.ph=Math.random()*6.28;this.k=i;}
+  update(all,gx,gy){
+    let sx=0,sy=0,ax=0,ay=0,cx=0,cy=0,n=0;
+    for(const f of all){
+      if(f===this)continue;
+      const dx=f.x-this.x,dy=f.y-this.y,d2=dx*dx+dy*dy;
+      if(d2<8100){n++;ax+=f.vx;ay+=f.vy;cx+=f.x;cy+=f.y;if(d2<560){sx-=dx/(d2+20);sy-=dy/(d2+20);}}
+    }
+    if(n){this.vx+=(ax/n-this.vx)*.035+(cx/n-this.x)*.0005+sx*.5;this.vy+=(ay/n-this.vy)*.035+(cy/n-this.y)*.0005+sy*.5;}
+    this.vx+=(gx-this.x)*.00006;this.vy+=(gy-this.y)*.00008;
+    const mx=this.x-mouse.x,my=this.y-mouse.y,md=Math.hypot(mx,my);
+    if(md<170){const f=(1-md/170)*.75;this.vx+=mx/md*f;this.vy+=my/md*f;}
+    let sp=Math.hypot(this.vx,this.vy)||1;const lim=clamp(sp,.7,sp>1.7?sp*.965:1.7);
+    this.vx*=lim/sp;this.vy*=lim/sp;this.vy*=.985;
+    this.x+=this.vx;this.y+=this.vy;this.ph+=.12+lim*.09;
+  }
+  draw(){
+    const a=Math.atan2(this.vy,this.vx),s=this.s,w=Math.sin(this.ph)*.38;
+    ctx.save();ctx.translate(this.x,this.y);ctx.rotate(a);
+    const glint=.22+.26*Math.max(0,Math.sin(this.ph*.23+this.k));
+    ctx.fillStyle=`rgba(222,206,255,${glint})`;
+    ctx.beginPath();ctx.moveTo(s*1.5,0);ctx.quadraticCurveTo(s*.4,-s*.52,-s*.9,w*s*.4);ctx.quadraticCurveTo(s*.4,s*.52,s*1.5,0);
+    ctx.moveTo(-s*.8,w*s*.4);ctx.lineTo(-s*1.6,-s*.42+w*s*1.5);ctx.lineTo(-s*1.35,w*s*1.1);ctx.lineTo(-s*1.6,s*.42+w*s*1.5);ctx.closePath();ctx.fill();
+    ctx.restore();
+  }
+}
+const shoal=Array.from({length:W<700?20:42},(_,i)=>new Fish(i));
+
+function drawWater(t){
+  ctx.clearRect(0,0,W,H);
+  orbs.forEach(o=>{const cx=o.x*W+Math.sin(t*.0007*o.sp/.0007+o.ph)*28,cy=o.y*H+Math.cos(t*.0007*o.sp/.0007*1.2+o.ph)*18,g=ctx.createRadialGradient(cx,cy,0,cx,cy,o.rx);g.addColorStop(0,o.c);g.addColorStop(1,'transparent');ctx.save();ctx.scale(1,o.ry/o.rx);ctx.beginPath();ctx.arc(cx,cy*(o.rx/o.ry),o.rx,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();ctx.restore();});
+  parts.forEach(p=>{p.update();p.draw();});
+  const gx=W*(.5+.42*Math.sin(t*.00011)),gy=H*(.56+.26*Math.sin(t*.00017+1));
+  shoal.forEach(f=>{f.update(shoal,gx,gy);f.draw();});
+}
+
+/* ── Медуза: купол на WebGL, щупальца на физике верёвок ── */
+const Jelly=(()=>{
+  const cv=document.getElementById('jelly-canvas');
+  const gl=cv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true,powerPreference:'high-performance'});
+  if(!gl)return null;
+
+  const pulse=p=>{p-=Math.floor(p);return p<.26?smooth(0,.26,p):1-smooth(.26,1,p);};
+  const SHAPE=`
+    uniform float uPh,uAmp,uTime,uIn;
+    float pulse(float p){p=fract(p);return p<.26?smoothstep(0.,.26,p):1.-smoothstep(.26,1.,p);}
+    vec3 shape(float u,float v){
+      float a=u*1.82,c=pulse(uPh-u*.12)*uAmp,k=smoothstep(.15,1.,u);
+      float r=sin(a)*(1.-.34*c*k)+.12*(1.-c)*pow(u,7.);
+      float y=-cos(a)*.8*(1.+.2*c);
+      float l=pow(abs(cos(v*8.)),.7)*smoothstep(.84,1.,u);
+      y+=.075*l;r+=.012*l;
+      r*=1.+.022*sin(v*3.+uTime*.9)*k;
+      y+=.02*sin(v*2.-uTime*1.1)*k;
+      float s=mix(1.,mix(.84,.985,u*u),uIn);
+      return vec3(r*cos(v)*s,mix(y,y*.8+.04,uIn),r*sin(v)*s);
+    }`;
+  const VS_BELL=`
+    attribute vec2 a;uniform vec2 uRes,uPos;uniform float uR;uniform mat3 uRot;
+    varying vec2 vUV;varying vec3 vN;${SHAPE}
+    void main(){
+      vec3 p=shape(a.x,a.y),du=shape(a.x+.012,a.y)-p,dv=shape(a.x,a.y+.03)-p;
+      vec3 n=cross(du,dv);n=length(n)>1e-7?normalize(n):vec3(0.,-1.,0.);
+      if(dot(n,p-vec3(0.,.15,0.))<0.)n=-n;
+      vUV=a;vN=uRot*n;
+      vec3 q=uRot*p*uR;float per=1./(1.-q.z*.00035);
+      vec2 s=uPos+q.xy*per;
+      gl_Position=vec4(s.x/uRes.x*2.-1.,1.-s.y/uRes.y*2.,0.,1.);
+    }`;
+  const FS_BELL=`
+    precision highp float;varying vec2 vUV;varying vec3 vN;
+    uniform float uFront,uOp,uInner,uClock;uniform vec4 uSig;
+    const vec3 IRIS=vec3(.46,.30,1.),ORCHID=vec3(.93,.52,1.),PEACH=vec3(1.,.72,.52);
+    float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+    void main(){
+      float u=vUV.x,v=vUV.y;vec3 n=normalize(vN);
+      if(uFront>.5&&n.z<0.)discard;
+      if(uFront<.5&&n.z>=0.)discard;
+      float nz=abs(n.z),f=pow(1.-nz,2.1),ring=sin(u*1.82);
+      vec3 col;float al;
+      float w1=exp(-pow((u-uSig.x)*8.,2.))*uSig.y,w2=exp(-pow((u-uSig.z)*8.,2.))*uSig.w;
+      float wave=w1+w2;
+      if(uInner>.5){
+        float lobe=.40+.115*cos(v*4.+.5),d=abs(u-lobe);
+        float gon=exp(-d*d*420.)*(.72+.28*sin(v*46.));
+        float halo=exp(-d*d*42.)*.34;
+        float mus=.5+.5*sin(u*96.);
+        col=PEACH*(gon*.62+halo*.55)+mix(IRIS,ORCHID,u)*(.05+.17*f+.05*mus*u);
+        col+=PEACH*wave*.35;
+        al=.12+.40*gon+.26*f;
+      }else{
+        vec3 base=mix(IRIS,ORCHID,u*u);
+        col=base*(.05+.62*f);
+        float px=.045/max(ring,.12);
+        float can=1.-smoothstep(px*.35,px,abs(sin(v*8.)));
+        float net=1.-smoothstep(px*1.4,px*3.2,abs(sin(v*24.+sin(u*26.+v*8.)*.7)));
+        net*=smoothstep(.5,.74,u);
+        float con=(1.-smoothstep(.0,.16,abs(sin(u*31.+sin(v*16.)*.5))))*smoothstep(.55,.8,u);
+        float nerve=can*.55+net*.26+con*.18;
+        col+=mix(ORCHID,vec3(1.),.35)*nerve*(.42+.5*f);
+        col+=PEACH*wave*(.34+2.4*nerve);
+        vec2 g=vec2(u*12.,v/6.28318*28.),id=floor(g),q=fract(g)-.5;
+        q.y*=ring*2.1;q-=(vec2(h21(id),h21(id+7.))-.5)*.4;
+        float wart=(1.-smoothstep(.07,.17,length(q)))*smoothstep(.14,.3,u)*(1.-smoothstep(.86,.95,u));
+        col+=vec3(1.,.72,.86)*wart*(.2+.5*h21(id+3.))*(.4+f);
+        vec3 irid=.5+.5*cos(6.283*(f*1.05+u*.5+uClock*.02+vec3(.0,.33,.67)));
+        col+=irid*f*.2;
+        vec3 hv=normalize(vec3(-.42,-.62,1.));
+        float sp=pow(max(dot(n,hv),0.),240.)*.55+pow(max(dot(n,hv),0.),14.)*.05;
+        vec3 r=reflect(vec3(0.,0.,-1.),n);
+        vec2 bx=abs(r.xy-vec2(-.5,-.74))-vec2(.1,.055);
+        float win=(1.-smoothstep(0.,.14,max(bx.x,bx.y)))*step(0.,n.z);
+        vec2 b2=abs(r.xy-vec2(.86,.18))-vec2(.05,.34);
+        float rimw=(1.-smoothstep(0.,.07,max(b2.x,b2.y)))*step(0.,n.z);
+        col+=vec3(1.,.96,1.)*(sp*.7+win*.13+rimw*.16)*uFront;
+        float lip=smoothstep(.95,1.,u);
+        col+=mix(ORCHID,PEACH,.45)*lip*.55;
+        al=.05+.5*f+.18*nerve+.3*wart*.4+lip*.2;
+        if(uFront<.5){col*=.55;al*=.6;}
+      }
+      gl_FragColor=vec4(col*uOp,clamp(al,0.,1.)*uOp);
+    }`;
+  const VS_RIB=`
+    attribute vec2 aP;attribute vec4 aD;uniform vec2 uRes;varying vec4 vD;
+    void main(){vD=aD;gl_Position=vec4(aP.x/uRes.x*2.-1.,1.-aP.y/uRes.y*2.,0.,1.);}`;
+  const FS_RIB=`
+    precision highp float;varying vec4 vD;uniform float uOp,uTime;uniform vec4 uSig;
+    const vec3 IRIS=vec3(.55,.40,1.),ORCHID=vec3(.93,.55,1.),PEACH=vec3(1.,.72,.52);
+    void main(){
+      float side=vD.x,t=vD.y,kind=vD.z,seed=vD.w;vec3 col;float al;
+      float w=exp(-pow((t-(uSig.x-1.)*1.1)*9.,2.))*uSig.y*step(1.,uSig.x)+exp(-pow((t-(uSig.z-1.)*1.1)*9.,2.))*uSig.w*step(1.,uSig.z);
+      if(kind<.5){
+        float c=exp(-side*side*5.),core=exp(-side*side*42.);
+        float bead=.62+.38*sin(t*130.+seed*9.);
+        float fade=pow(1.-t,.75)*smoothstep(0.,.03,t);
+        col=(mix(ORCHID,IRIS,t)*c*.42+vec3(.95,.86,1.)*core*.55*bead)*fade;
+        col+=PEACH*w*(c*1.3+core*1.6);
+        al=c*.16*fade;
+      }else{
+        float e=abs(side),fold=.5+.5*sin(t*58.+side*5.+seed*7.+uTime*1.3),fine=.5+.5*sin(t*150.-side*9.+seed);
+        float edge=smoothstep(.55,.98,e)*(1.-smoothstep(.985,1.,e)),mid=exp(-side*side*16.);
+        float fade=smoothstep(0.,.05,t)*(1.-smoothstep(.5,1.,t));
+        vec3 b=mix(mix(PEACH,ORCHID,.45),mix(ORCHID,IRIS,.6),smoothstep(0.,.75,t));
+        col=b*(.08+.17*fold+.05*fine+.5*edge*(.5+.5*fold)+.2*mid)*fade;
+        col+=PEACH*w*(.25+.7*edge+.5*mid);
+        al=(.14+.18*fold+.26*edge)*fade;
+      }
+      gl_FragColor=vec4(col*uOp,clamp(al,0.,1.)*uOp);
+    }`;
+  const VS_GLOW=`attribute vec2 a;uniform vec2 uRes,uPos;uniform float uR;varying vec2 q;void main(){q=a;vec2 s=uPos+a*uR;gl_Position=vec4(s.x/uRes.x*2.-1.,1.-s.y/uRes.y*2.,0.,1.);}`;
+  const FS_GLOW=`precision highp float;varying vec2 q;uniform float uOp,uHot;void main(){float d=length(q);float g=pow(max(1.-d,0.),2.4);vec3 c=mix(vec3(.50,.30,1.),vec3(1.,.62,.62),pow(max(1.-d,0.),3.)*.55+uHot*.25);gl_FragColor=vec4(c*g*(.34+uHot*.25)*uOp,0.);}`;
+
+  function prog(vs,fs){
+    const p=gl.createProgram();
+    [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]].forEach(([type,src])=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));gl.attachShader(p,s);});
+    gl.linkProgram(p);
+    const u={};const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);
+    for(let i=0;i<n;i++){const name=gl.getActiveUniform(p,i).name;u[name]=gl.getUniformLocation(p,name);}
+    return{p,u,at:n=>gl.getAttribLocation(p,n)};
+  }
+  const pBell=prog(VS_BELL,FS_BELL),pRib=prog(VS_RIB,FS_RIB),pGlow=prog(VS_GLOW,FS_GLOW);
+  const buf=(type,data,use)=>{const b=gl.createBuffer();gl.bindBuffer(type,b);gl.bufferData(type,data,use||gl.STATIC_DRAW);return b;};
+
+  const NU=52,NV=144,mesh=[],idx=[];
+  for(let i=0;i<=NU;i++)for(let j=0;j<=NV;j++)mesh.push(.004+.984*i/NU,j/NV*Math.PI*2);
+  for(let i=0;i<NU;i++)for(let j=0;j<NV;j++){const a=i*(NV+1)+j,b=a+NV+1;idx.push(a,b,a+1,a+1,b,b+1);}
+  const bMesh=buf(gl.ARRAY_BUFFER,new Float32Array(mesh)),bIdx=buf(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(idx));
+  const bQuad=buf(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]));
+
+  /* Состояние */
+  const J={x:innerWidth*.7,y:innerHeight*.75,vx:0,vy:0,R:120,op:0,ph:.4,amp:1,rate:.29,tilt:-.2,pitch:.34,yaw:0,time:0,hot:0,sig:[9,0,9,0],rot:new Float32Array(9)};
+  const NT=18,NA=5,chains=[];
+  for(let i=0;i<NT;i++)chains.push({kind:0,v:(i+.5)/NT*Math.PI*2,n:24,len:2.9+((i*7)%5)*.34,seed:i*1.37});
+  for(let i=0;i<NA;i++)chains.push({kind:1,v:i/NA*Math.PI*2+.4,n:18,len:2.05+((i*3)%4)*.22,seed:i*2.11+.5});
+  chains.forEach(c=>{c.p=new Float32Array(c.n*3);c.o=new Float32Array(c.n*3);});
+    let nv=0;const ri=[];
+  chains.forEach(c=>{c.base=nv;c.sub=c.kind?7:3;c.m=(c.n-1)*c.sub+1;for(let k=0;k<c.m-1;k++){const a=nv+k*2;ri.push(a,a+1,a+2,a+2,a+1,a+3);}nv+=c.m*2;});
+  const rib=new Float32Array(nv*6),bRib=buf(gl.ARRAY_BUFFER,rib,gl.DYNAMIC_DRAW),bRibI=buf(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ri));
+
+  function rotation(){
+    const a=J.tilt,b=J.pitch,c=J.yaw,ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b),cc=Math.cos(c),sc=Math.sin(c),r=J.rot;
+    const m=[ca*cc-sa*sb*sc,-sa*cb,ca*sc+sa*sb*cc, sa*cc+ca*sb*sc,ca*cb,sa*sc-ca*sb*cc, -cb*sc,sb,cb*cc];
+    r[0]=m[0];r[1]=m[3];r[2]=m[6];r[3]=m[1];r[4]=m[4];r[5]=m[7];r[6]=m[2];r[7]=m[5];r[8]=m[8];
+  }
+  function place(x,y,z){const r=J.rot,R=J.R;return[J.x+(r[0]*x+r[3]*y+r[6]*z)*R,J.y+(r[1]*x+r[4]*y+r[7]*z)*R,(r[2]*x+r[5]*y+r[8]*z)*R];}
+  function root(c){
+    if(c.kind)return place(Math.cos(c.v)*.13,-.18,Math.sin(c.v)*.13);
+    const k=pulse(J.ph-.12)*J.amp,a=1.79,r=(Math.sin(a)*(1-.34*k)+.10*(1-k))*.97;
+    return place(r*Math.cos(c.v),-Math.cos(a)*.8*(1+.2*k)+.02,r*Math.sin(c.v));
+  }
+  function hang(){rotation();chains.forEach(c=>{const q=root(c),s=c.len*J.R/(c.n-1);for(let i=0;i<c.n;i++){c.p[i*3]=c.o[i*3]=q[0];c.p[i*3+1]=c.o[i*3+1]=q[1]+s*i;c.p[i*3+2]=c.o[i*3+2]=q[2];}});}
+
+  /* Маршрут медузы по странице: доли экрана, размер, яркость */
+  const wide=[['#hero',.625,.305,.2,1],['#courses',.965,.24,.15,.75],['.two-col',.5,.34,.17,.7],['#why',.94,.15,.11,.5],['#order',.925,.2,.17,.9],['#footer',.66,.26,.13,.9]];
+  const tall=[['#hero',.33,.205,.24,1],['#courses',.86,.2,.2,.55],['.two-col',.5,.3,.22,.5],['#why',.88,.24,.2,.5],['#order',.7,.3,.26,.6],['#footer',.66,.2,.18,.7]];
+  let stops=[];
+  function measure(){
+    const set=innerWidth<=860?tall:wide,m=Math.min(innerWidth,innerHeight*1.05);
+    stops=set.map(([s,fx,fy,r,o])=>{const b=document.querySelector(s).getBoundingClientRect();return{c:b.top+scrollY+b.height/2,x:fx*innerWidth,y:fy*innerHeight,R:clamp(r*m,64,230),o};});
+  }
+  function goal(){
+    const c=scrollY+innerHeight/2;let i=0;
+    if(c<=stops[0].c)return stops[0];
+    while(i<stops.length-1&&c>stops[i+1].c)i++;
+    if(i>=stops.length-1)return stops[stops.length-1];
+    const a=stops[i],b=stops[i+1],k=smooth(.12,.88,(c-a.c)/(b.c-a.c)),m=(p,q)=>p+(q-p)*k;
+    return{x:m(a.x,b.x),y:m(a.y,b.y),R:m(a.R,b.R),o:m(a.o,b.o)};
+  }
+  let dpr=Math.min(devicePixelRatio||1,1.5);
+  function fit(){cv.width=Math.round(innerWidth*dpr);cv.height=Math.round(innerHeight*dpr);gl.viewport(0,0,cv.width,cv.height);measure();}
+  addEventListener('resize',fit);addEventListener('load',measure);
+
+  let lastS=scrollY;
+  function step(dt){
+    const g=goal();J.time+=dt;
+    const ds=scrollY-lastS;lastS=scrollY;
+    if(ds){const s=clamp(ds,-160,160);J.y-=s*.3;chains.forEach(c=>{for(let i=0;i<c.n;i++){const f=s*(.3+.12*i/c.n);c.p[i*3+1]-=f;c.o[i*3+1]-=s*.3;}});}
+    J.R+=(g.R-J.R)*.035;J.op+=(g.o-J.op)*.03;
+    const before=pulse(J.ph);J.ph+=J.rate*dt;const now=pulse(J.ph),up=Math.max(0,now-before);
+    if(Math.floor(J.ph)!==Math.floor(J.ph-J.rate*dt)){J.sig[0]=0;J.sig[1]=.5;}
+    J.sig[0]+=dt*.85;J.sig[2]+=dt*1.25;
+    J.rate+=(.29-J.rate)*.012;J.amp+=(1-J.amp)*.01;J.hot*=.978;
+    const kick=up*J.R*.95*J.amp;
+    J.vx+=Math.sin(J.tilt)*kick;J.vy-=Math.cos(J.tilt)*kick;
+    J.vx+=((g.x+Math.sin(J.time*.21)*J.R*.16-J.x)*2-J.vx*1.9)*dt;
+    J.vy+=((g.y+J.R*.12-J.y)*2-J.vy*1.9)*dt;
+    J.x+=J.vx*dt;J.y+=J.vy*dt;
+    let look=0;
+    if(mouse.x>-999)look=clamp((mouse.x-J.x)/innerWidth,-1,1)*.3;
+    const want=clamp(J.vx*.0011,-.55,.55)+look+Math.sin(J.time*.37)*.1-.14;
+    J.tilt+=(want-J.tilt)*.022;
+    J.pitch+=((.36+Math.sin(J.time*.29)*.12+(mouse.x>-999?clamp((mouse.y-J.y)/innerHeight,-1,1)*-.16:0))-J.pitch)*.02;
+    J.yaw+=dt*.1;
+    rotation();
+    const ax=-Math.sin(J.tilt),ay=Math.cos(J.tilt),G=J.R*1.5*dt*dt;
+    for(const c of chains){
+      const p=c.p,o=c.o,n=c.n,seg=c.len*J.R/(n-1),q=root(c),dr=c.kind?.945:.957;
+      for(let i=1;i<n;i++){
+        const k=i*3,x=p[k],y=p[k+1],z=p[k+2],t=i/n;
+        const fx=Math.sin(y*.0085+J.time*.8+c.seed)*.05+Math.sin(J.time*.5+c.seed*2.+i*.33)*.045*t;
+        let mx=0,my=0;const dx=x-mouse.x,dy=y-mouse.y,d2=dx*dx+dy*dy;
+        if(d2<14400){const d=Math.sqrt(d2)||1,f=(1-d/120)*.9;mx=dx/d*f;my=dy/d*f;}
+        const nx=x+(x-o[k])*dr+ax*G+fx+mx,ny=y+(y-o[k+1])*dr+ay*G+my,nz=z+(z-o[k+2])*dr-z*.0009;
+        o[k]=x;o[k+1]=y;o[k+2]=z;p[k]=nx;p[k+1]=ny;p[k+2]=nz;
+      }
+      p[0]=q[0];p[1]=q[1];p[2]=q[2];
+      for(let it=0;it<6;it++)for(let i=1;i<n;i++){
+        const a=(i-1)*3,b=i*3;let dx=p[b]-p[a],dy=p[b+1]-p[a+1],dz=p[b+2]-p[a+2];
+        const d=Math.sqrt(dx*dx+dy*dy+dz*dz)||1,f=(d-seg)/d;
+        if(i===1){p[b]-=dx*f;p[b+1]-=dy*f;p[b+2]-=dz*f;}
+        else{dx*=f*.5;dy*=f*.5;dz*=f*.5;p[a]+=dx;p[a+1]+=dy;p[a+2]+=dz;p[b]-=dx;p[b+1]-=dy;p[b+2]-=dz;}
+      }
+    }
+  }
+  function ribbons(){
+    let w=0;const cat=(a,b,c,d,t)=>.5*((2*b)+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t*t*t);
+    for(const c of chains){
+      const p=c.p,n=c.n,m=c.m,xs=[],ys=[];
+      for(let k=0;k<m;k++){
+        const s=Math.min(Math.floor(k/c.sub),n-2),t=k/c.sub-s,a=Math.max(s-1,0)*3,b=s*3,e=(s+1)*3,d=Math.min(s+2,n-1)*3;
+        xs.push(cat(p[a],p[b],p[e],p[d],t));ys.push(cat(p[a+1],p[b+1],p[e+1],p[d+1],t));
+      }
+      for(let k=0;k<m;k++){
+        const i0=Math.max(k-1,0),i1=Math.min(k+1,m-1);let tx=xs[i1]-xs[i0],ty=ys[i1]-ys[i0];const l=Math.hypot(tx,ty)||1;tx/=l;ty/=l;
+        const t=k/(m-1);
+        for(let s=-1;s<=1;s+=2){
+          let h;
+          if(c.kind){
+            const env=Math.pow(Math.sin(Math.PI*Math.min(t*.92+.09,1)),.7)*(1-t*.45);
+            h=J.R*.17*env*(1+.3*Math.sin(t*38+c.seed*5+J.time*1.5+s*1.3)+.16*Math.sin(t*71+s*2.1-J.time));
+          }else h=Math.max(1.6,J.R*.03*(1-t*.65));
+          rib[w++]=xs[k]-ty*h*s;rib[w++]=ys[k]+tx*h*s;rib[w++]=s;rib[w++]=t;rib[w++]=c.kind;rib[w++]=c.seed;
+        }
+      }
+    }
+  }
+  function bell(inner,front){
+    const u=pBell.u;gl.uniform1f(u.uIn,inner);gl.uniform1f(u.uInner,inner);gl.uniform1f(u.uFront,front);
+    gl.drawElements(gl.TRIANGLES,idx.length,gl.UNSIGNED_SHORT,0);
+  }
+  function useBell(){
+    const{p,u,at}=pBell;gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,bMesh);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bIdx);
+    const a=at('a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+    gl.uniform2f(u.uRes,innerWidth,innerHeight);gl.uniform2f(u.uPos,J.x,J.y);gl.uniform1f(u.uR,J.R);gl.uniformMatrix3fv(u.uRot,false,J.rot);
+    gl.uniform1f(u.uPh,J.ph%64);gl.uniform1f(u.uAmp,J.amp);gl.uniform1f(u.uTime,J.time);gl.uniform1f(u.uClock,J.time);gl.uniform1f(u.uOp,J.op);gl.uniform4f(u.uSig,J.sig[0],J.sig[1],J.sig[2],J.sig[3]);
+  }
+  function draw(){
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+    {const{p,u,at}=pGlow;gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,bQuad);const a=at('a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+      gl.uniform2f(u.uRes,innerWidth,innerHeight);gl.uniform2f(u.uPos,J.x,J.y);gl.uniform1f(u.uR,J.R*2.7);gl.uniform1f(u.uOp,J.op);gl.uniform1f(u.uHot,J.hot);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}
+    useBell();bell(0,0);bell(1,0);
+    ribbons();
+    {const{p,u,at}=pRib;gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,bRib);gl.bufferSubData(gl.ARRAY_BUFFER,0,rib);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bRibI);
+      const a=at('aP'),d=at('aD');gl.enableVertexAttribArray(a);gl.enableVertexAttribArray(d);gl.vertexAttribPointer(a,2,gl.FLOAT,false,24,0);gl.vertexAttribPointer(d,4,gl.FLOAT,false,24,8);
+      gl.uniform2f(u.uRes,innerWidth,innerHeight);gl.uniform1f(u.uOp,J.op);gl.uniform1f(u.uTime,J.time);gl.uniform4f(u.uSig,J.sig[0],J.sig[1],J.sig[2],J.sig[3]);
+      gl.drawElements(gl.TRIANGLES,ri.length,gl.UNSIGNED_SHORT,0);
+      if(a!==0&&d!==0)gl.disableVertexAttribArray(0);
+      gl.disableVertexAttribArray(d);}
+    useBell();bell(1,1);bell(0,1);
+  }
+  function poke(px,py){
+    J.sig[2]=0;J.sig[3]=.95;J.hot=1;J.rate=1.15;J.amp=1.3;J.ph=Math.ceil(J.ph);
+    if(px!==undefined){const dx=J.x-px,dy=J.y-py,d=Math.hypot(dx,dy)||1;J.vx+=dx/d*J.R*1.5;J.vy+=dy/d*J.R*.9;}
+  }
+  const hit=(x,y)=>Math.hypot(x-J.x,y-J.y)<J.R*1.12;
+  fit();J.R=goal().R;J.x=goal().x;J.y=goal().y+innerHeight*.32;hang();
+
+  /* Если кадры идут тяжело, снижаем разрешение холста */
+  let acc=0,slow=0,count=0;
+  function tick(dt){
+    acc=Math.min(acc+dt,.05);while(acc>=1/60){step(1/60);acc-=1/60;}
+    draw();
+    count++;if(dt>.024)slow++;
+    if(count>=90){if(slow>55&&dpr>.6){dpr=Math.max(.6,dpr*.75);fit();}count=0;slow=0;}
+  }
+  function still(){for(let i=0;i<420;i++)step(1/60);draw();}
+  cv.addEventListener('webglcontextlost',()=>{cv.style.display='none';});
+  return{tick,still,poke,hit,measure};
+})();
+
+const inert='button,a,input,select,label,.modal-overlay,.course-card';
+window.addEventListener('pointerdown',e=>{if(Jelly&&!e.target.closest(inert)&&Jelly.hit(e.clientX,e.clientY))Jelly.poke(e.clientX,e.clientY);});
+
+/* ── Существа в карточках курсов ── */
+const COL={peach:'255,196,155',orchid:'238,155,255',iris:'166,139,255',foam:'246,241,255',violet:'122,77,255'};
+const rgba=(c,a)=>`rgba(${COL[c]},${a})`;
+function limb(g,pts,w0,w1){
+  const L=[],R=[],n=pts.length;
+  for(let i=0;i<n;i++){const a=pts[Math.max(i-1,0)],b=pts[Math.min(i+1,n-1)],dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1,w=w0+(w1-w0)*Math.pow(i/(n-1),.8);L.push([pts[i][0]-dy/l*w,pts[i][1]+dx/l*w]);R.push([pts[i][0]+dy/l*w,pts[i][1]-dx/l*w]);}
+  g.beginPath();g.moveTo(L[0][0],L[0][1]);L.forEach(p=>g.lineTo(p[0],p[1]));
+  const e=pts[n-1];g.arc(e[0],e[1],w1,0,6.283);
+  R.reverse().forEach(p=>g.lineTo(p[0],p[1]));g.closePath();
+}
+function eye(g,x,y,r,lx,ly,slit){
+  const e=g.createRadialGradient(x-r*.3,y-r*.3,0,x,y,r);e.addColorStop(0,'#fff2e4');e.addColorStop(.6,'#ffc49b');e.addColorStop(1,'#c46a9a');
+  g.fillStyle=e;g.beginPath();g.arc(x,y,r,0,6.283);g.fill();
+  g.fillStyle='#1a0b46';g.beginPath();
+  if(slit)g.ellipse(x+lx*r*.25,y+ly*r*.25,r*.62,r*.27,0,0,6.283);else g.arc(x+lx*r*.3,y+ly*r*.3,r*.52,0,6.283);
+  g.fill();g.fillStyle='rgba(255,255,255,.95)';g.beginPath();g.arc(x-r*.28,y-r*.34,r*.17,0,6.283);g.fill();
+}
+
+/* Наутилус отращивает раковину по одной камере, как курс ведёт с нуля */
+function nautilus(g,w,h,t,ex,look){
+  const Rm=Math.min(w*.34,h*.45),b=.176,TE=-1.22,PI2=Math.PI*2,k=Math.exp(-b*TE)*Rm;
+  const rad=a=>k*Math.exp(b*a),pt=(a,r)=>[Math.cos(a)*r,-Math.sin(a)*r];
+  g.save();g.translate(w*.5-Rm*.27,h*.47-Rm*.12+Math.sin(t*.9)*Rm*.035);g.rotate(Math.sin(t*.7)*.06);
+  const A=TE-PI2,arc=(a0,a1,off)=>{for(let i=0;i<=200;i++){const a=a0+(a1-a0)*i/200,p=pt(a,rad(a+off));g.lineTo(p[0],p[1]);}};
+
+  const rm=(rad(TE)+rad(TE-PI2))/2,mouth=pt(TE,rm);
+  for(let i=0;i<13;i++){
+    const a0=-.62+i*.115,len=Rm*(.62+.16*Math.sin(i*2.3)),p=[];let x=mouth[0]+Rm*.12,y=mouth[1]+(i-6)*Rm*.032,a=a0;
+    for(let j=0;j<16;j++){p.push([x,y]);a+=Math.sin(t*1.5+i*.8-j*.42)*.085*(1+ex*.6);x+=Math.cos(a)*len/16;y+=Math.sin(a)*len/16;}
+    limb(g,p,Rm*.024,Rm*.007);g.fillStyle=i%2?rgba('orchid',.55):rgba('peach',.6);g.fill();
+  }
+  const bd=g.createRadialGradient(mouth[0]+Rm*.05,mouth[1]-Rm*.1,0,mouth[0],mouth[1],Rm*.42);
+  bd.addColorStop(0,'#ffe0cb');bd.addColorStop(.5,'#ec9fd0');bd.addColorStop(1,'#8a55e6');
+  g.fillStyle=bd;g.beginPath();g.ellipse(mouth[0]+Rm*.02,mouth[1],Rm*.23,Rm*.31,-.18,0,PI2);g.fill();
+
+  g.beginPath();arc(A,TE,0);const inn=pt(TE,rad(TE-PI2));g.quadraticCurveTo(mouth[0]-Rm*.1,mouth[1],inn[0],inn[1]);g.closePath();
+  const sh=g.createLinearGradient(-Rm*.6,-Rm*.6,Rm*.4,Rm);sh.addColorStop(0,'rgba(230,214,255,.5)');sh.addColorStop(.5,'rgba(140,96,255,.42)');sh.addColorStop(1,'rgba(238,155,255,.55)');
+  g.fillStyle=sh;g.fill();g.strokeStyle='rgba(255,250,255,.6)';g.lineWidth=Rm*.012;g.stroke();
+  g.beginPath();arc(TE-PI2*2.6,A,0);g.closePath();g.fillStyle='rgba(120,80,240,.35)';g.fill();
+
+  const sep=[];let a=TE-1.75,s=.36;while(a>TE-PI2*2.45){sep.push(a);a-=s;}
+  sep.reverse();
+  const N=sep.length-1,head=(t*(1.7+ex*2.2))%(N+7);
+  for(let i=0;i<N;i++){
+    const a0=sep[i],a1=sep[i+1],on=clamp(head-i,0,1),out=clamp(N+6-head,0,1),fresh=Math.exp(-Math.max(head-i-1,0)*.45);
+    const l=on*out*(.3+.7*fresh);
+    g.beginPath();
+    const bow=(ang,rev)=>{const r0=rad(ang-PI2),r1=rad(ang),m=pt(ang-.26,(r0+r1)/2),p0=pt(ang,r0),p1=pt(ang,r1);if(rev){g.lineTo(p1[0],p1[1]);g.quadraticCurveTo(m[0],m[1],p0[0],p0[1]);}else{g.moveTo(p0[0],p0[1]);g.quadraticCurveTo(m[0],m[1],p1[0],p1[1]);}};
+    bow(a0,false);
+    for(let j=1;j<=8;j++){const q=a0+(a1-a0)*j/8,p=pt(q,rad(q));g.lineTo(p[0],p[1]);}
+    bow(a1,true);
+    for(let j=1;j<=8;j++){const q=a1+(a0-a1)*j/8,p=pt(q,rad(q-PI2));g.lineTo(p[0],p[1]);}
+    g.closePath();
+    g.fillStyle=`rgba(255,${190+l*20|0},${155+l*20|0},${.05+l*.85})`;g.fill();
+    g.strokeStyle='rgba(246,241,255,.7)';g.lineWidth=Math.max(.7,Rm*.009*(i/N+.35));g.stroke();
+  }
+  g.beginPath();sep.forEach((q,i)=>{const p=pt(q-.13,(rad(q-PI2)+rad(q))/2);i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);});
+  g.strokeStyle=rgba('foam',.35);g.lineWidth=1;g.stroke();
+
+  g.beginPath();arc(TE-PI2*2.6,TE,0);g.strokeStyle='rgba(255,250,255,.92)';g.lineWidth=Rm*.016;g.lineCap='round';g.stroke();
+  g.beginPath();for(let i=0;i<=40;i++){const q=TE-PI2+1.35+1.35*i/40,p=pt(q+PI2-2.6,rad(q+PI2-2.6)*.93);g.lineTo(p[0],p[1]);}
+  g.strokeStyle='rgba(255,255,255,.3)';g.lineWidth=Rm*.03;g.stroke();
+  eye(g,mouth[0]+Rm*.13,mouth[1]-Rm*.09,Rm*.078,look[0],look[1],false);
+  g.restore();
+}
+
+/* Осьминог: восемь щупалец работают независимо, как агенты */
+function octopus(g,w,h,t,ex,look){
+  const s=Math.min(w*.158,h*.215),cx=w*.5,cy=h*.31+Math.sin(t*1.1)*s*.08,br=1+Math.sin(t*1.7)*.035;
+  g.save();g.translate(cx,cy);
+  const order=[0,7,1,6,2,5,3,4],tips=[];
+  order.forEach(i=>{
+    const f=(i-3.5)/3.5,p=[];let x=f*s*.62,y=s*.72,a=Math.PI/2-f*1.22;const len=s*(2.75-.35*Math.abs(f)),n=24;
+    for(let j=0;j<n;j++){
+      p.push([x,y]);const q=j/n;
+      a+=Math.sin(t*(1.15+ex*.9)+i*1.9-j*.27)*.1*(.5+q)+(-f*.02+Math.sign(f)*-.055*q*q*3.2);
+      x+=Math.cos(a)*len/n;y+=Math.sin(a)*len/n;
+    }
+    const back=Math.abs(f)<.5,gr=g.createLinearGradient(0,s*.6,f*s*2,s*3);
+    gr.addColorStop(0,back?'#6a3df0':'#9a62ff');gr.addColorStop(.6,back?'#a05fe8':'#d487ff');gr.addColorStop(1,'#ffb9a6');
+    g.globalAlpha=back?.8:.95;limb(g,p,s*.2,s*.022);g.fillStyle=gr;g.fill();
+    g.strokeStyle='rgba(255,240,255,.4)';g.lineWidth=1;g.stroke();
+    for(let j=4;j<n-2;j+=2){const q=j/n,r=s*.05*(1-q)+.6,d=p[j+1],c=p[j],dx=d[0]-c[0],dy=d[1]-c[1],l=Math.hypot(dx,dy)||1,o=s*.1*(1-q)*(f<0?-1:1);g.fillStyle='rgba(255,232,220,.75)';g.beginPath();g.arc(c[0]-dy/l*o,c[1]+dx/l*o,r,0,6.283);g.fill();}
+    tips.push([p[n-1],i]);
+  });
+  g.globalAlpha=1;
+  tips.forEach(([p,i])=>{const l=Math.pow(Math.max(0,Math.sin(t*1.6-i*.785)),6);if(l>.02){const r=s*(.16+.32*l),q=g.createRadialGradient(p[0],p[1],0,p[0],p[1],r);q.addColorStop(0,rgba('peach',.95*l));q.addColorStop(.25,rgba('peach',.5*l));q.addColorStop(1,rgba('peach',0));g.fillStyle=q;g.beginPath();g.arc(p[0],p[1],r,0,6.283);g.fill();}});
+  const H=s*1.28*br,B=s*.98/Math.sqrt(br);
+  g.beginPath();g.moveTo(-s*.62,s*.8);g.bezierCurveTo(-s*.78,s*.3,-B*1.22,s*.1,-B,-H*.42);g.bezierCurveTo(-B*.82,-H*1.12,B*.82,-H*1.12,B,-H*.42);g.bezierCurveTo(B*1.22,s*.1,s*.78,s*.3,s*.62,s*.8);g.quadraticCurveTo(0,s*1.14,-s*.62,s*.8);g.closePath();
+  const m=g.createRadialGradient(-s*.35,-s*.7,s*.1,0,0,s*1.7);m.addColorStop(0,'#e9ccff');m.addColorStop(.32,'#b583ff');m.addColorStop(.75,'#7a45f2');m.addColorStop(1,'#d97be8');
+  g.fillStyle=m;g.fill();g.strokeStyle='rgba(255,246,255,.7)';g.lineWidth=1.3;g.stroke();
+  for(let i=0;i<16;i++){const a=i*2.4,r=Math.sqrt(i/16)*s*.7;g.fillStyle=`rgba(255,205,230,${.16+.22*(.5+.5*Math.sin(t*1.4+i))})`;g.beginPath();g.arc(Math.cos(a)*r,-s*.45+Math.sin(a)*r*.66,s*(.035+.03*((i*7)%3)),0,6.283);g.fill();}
+  g.fillStyle='rgba(255,255,255,.62)';g.beginPath();g.ellipse(-s*.45,-s*.78,s*.24,s*.1,-.7,0,6.283);g.fill();
+  const bl=Math.sin(t*.8)>.985?.12:1;
+  [-1,1].forEach(k=>{g.save();g.translate(k*s*.42,s*.34);g.scale(1,bl);eye(g,0,0,s*.21,look[0],look[1],true);g.restore();});
+  g.restore();
+}
+
+/* Каракатица меняет цвет кожи волнами */
+const SKIN=[[255,196,155],[255,138,190],[190,120,255],[112,132,255],[140,232,226],[255,226,150]];
+const spots=Array.from({length:230},(_,i)=>{const a=i*2.39996,r=Math.sqrt((i+.5)/230);return[Math.cos(a)*r,Math.sin(a)*r,.6+((i*37)%10)/14];});
+function cuttlefish(g,w,h,t,ex,look){
+  const L=Math.min(w*.25,h*.52),B=L*.46;
+  g.save();g.translate(w*.5+L*.38,h*.5+Math.sin(t*1.2)*L*.05);g.rotate(-.1+Math.sin(t*.6)*.05);
+  const skin=(x,y)=>{const v=(x*1.1+Math.sin(y*2.2+t*.6)*.45-t*(.42+ex*.7))*1.05,f=((v%6)+6)%6,i=Math.floor(f),m=smooth(0,1,f-i),a=SKIN[i],b=SKIN[(i+1)%6];return[a[0]+(b[0]-a[0])*m|0,a[1]+(b[1]-a[1])*m|0,a[2]+(b[2]-a[2])*m|0];};
+  const edge=(a,k)=>{const c=Math.cos(a),s=Math.sin(a);return[c*L*k,s*B*k*(c>0?1-c*.34:1+c*.12)];};
+  for(let lay=0;lay<2;lay++){
+    g.beginPath();
+    for(let i=0;i<=90;i++){const a=-2.62+5.24*i/90,wv=Math.sin(i*.52-t*(5+ex*3)+lay*1.4)*.06,p=edge(a,1.2+wv+lay*.05);i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);}
+    g.closePath();g.fillStyle=lay?'rgba(238,155,255,.26)':'rgba(246,241,255,.3)';g.fill();g.strokeStyle='rgba(255,246,255,.55)';g.lineWidth=1;g.stroke();
+  }
+  for(let i=0;i<8;i++){
+    const p=[];let a=Math.PI+(i-3.5)*.075,x=-L*1.2,y=(i-3.5)*B*.15;const len=L*(.68+.12*Math.sin(i*1.9));
+    for(let j=0;j<16;j++){p.push([x,y]);a+=Math.sin(t*1.8+i*.7-j*.35)*.045-(i-3.5)*.012;x+=Math.cos(a)*len/16;y+=Math.sin(a)*len/16;}
+    const c=skin(-1.5-i*.05,i*.2);limb(g,p,B*.105,B*.02);g.fillStyle=`rgba(${c},.88)`;g.fill();g.strokeStyle='rgba(255,246,255,.35)';g.stroke();
+  }
+  const hc=skin(-1.2,0),hg=g.createRadialGradient(-L*1.05,-B*.3,0,-L*1.0,0,B*.9);hg.addColorStop(0,'#fff3ff');hg.addColorStop(.5,`rgb(${hc})`);hg.addColorStop(1,'#6a3df0');
+  g.fillStyle=hg;g.beginPath();g.ellipse(-L*1.02,0,L*.33,B*.66,0,0,6.283);g.fill();
+  g.beginPath();for(let i=0;i<=80;i++){const p=edge(i/80*6.283,1);i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);}g.closePath();
+  const bg=g.createLinearGradient(0,-B,0,B);bg.addColorStop(0,'#cdb2ff');bg.addColorStop(.5,'#7b4bf0');bg.addColorStop(1,'#3f1fa8');
+  g.fillStyle=bg;g.fill();g.save();g.clip();
+  spots.forEach(([x,y,k])=>{const c=skin(x,y),q=.55+.45*Math.sin(x*5-t*2.6+y*3),p=[x*L,y*B];g.fillStyle=`rgba(${c},.9)`;g.beginPath();g.arc(p[0],p[1],L*.062*k*(.5+.62*q),0,6.283);g.fill();});
+  const hi=g.createLinearGradient(0,-B,0,B);hi.addColorStop(0,'rgba(255,255,255,.5)');hi.addColorStop(.34,'rgba(255,255,255,.04)');hi.addColorStop(.7,'rgba(30,8,110,0)');hi.addColorStop(1,'rgba(30,8,110,.55)');
+  g.fillStyle=hi;g.fillRect(-L*1.1,-B*1.1,L*2.2,B*2.2);g.restore();
+  g.strokeStyle='rgba(255,250,255,.75)';g.lineWidth=1.3;g.stroke();
+  g.fillStyle='rgba(255,255,255,.6)';g.beginPath();g.ellipse(L*.05,-B*.62,L*.4,B*.085,-.02,0,6.283);g.fill();
+  eye(g,-L*1.06,-B*.1,B*.25,look[0],look[1],true);
+  g.restore();
+}
+
+const DRAW={nautilus,octopus,cuttlefish};
+const creatures=[...document.querySelectorAll('canvas[data-creature]')].map((cv,i)=>{
+  const c={cv,g:cv.getContext('2d'),fn:DRAW[cv.dataset.creature],host:cv.closest('.course-card'),modal:cv.closest('.modal-overlay'),seen:false,t:i*3.1+5,ex:0,look:[0,0],w:0,h:0,over:false};
+  const size=()=>{const d=Math.min(devicePixelRatio||1,2);c.w=cv.clientWidth;c.h=cv.clientHeight;cv.width=c.w*d;cv.height=c.h*d;c.g.setTransform(d,0,0,d,0,0);if(calm&&c.w)c.fn(c.g,c.w,c.h,c.t,0,[0,0]);};
+  new ResizeObserver(size).observe(cv);
+  new IntersectionObserver(e=>{c.seen=e[0].isIntersecting;}).observe(cv);
+  if(c.host){c.host.addEventListener('pointerenter',()=>c.over=true);c.host.addEventListener('pointerleave',()=>c.over=false);}
+  return c;
+});
+function drawCreatures(dt){
+  creatures.forEach(c=>{
+    if(!c.seen||!c.w||(c.modal&&!c.modal.classList.contains('open')))return;
+    c.ex+=((c.over?1:0)-c.ex)*.06;c.t+=dt*(1+c.ex*.8);
+    if(mouse.x>-999){const b=c.cv.getBoundingClientRect(),dx=mouse.x-b.left-b.width/2,dy=mouse.y-b.top-b.height/2,l=Math.max(Math.hypot(dx,dy),90);c.look[0]+=(dx/l-c.look[0])*.1;c.look[1]+=(dy/l-c.look[1])*.1;}
+    c.g.clearRect(0,0,c.w,c.h);c.fn(c.g,c.w,c.h,c.t,c.ex,c.look);
+  });
+}
+
+/* ── Актинии на дне: отклоняются от курсора ── */
+const bed=(()=>{
+  const cv=document.getElementById('seabed'),g=cv.getContext('2d');let w,h,st=[],seen=false;
+  function size(){
+    const d=Math.min(devicePixelRatio||1,1.5);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*d;cv.height=h*d;g.setTransform(d,0,0,d,0,0);st=[];
+    const n=Math.max(4,Math.round(w/190));
+    for(let c=0;c<n;c++){const x0=w*(c+.5+.32*Math.sin(c*5.3))/n,k=.6+.4*Math.abs(Math.sin(c*2.7+1)),m=17+((c*5)%8);
+      for(let i=0;i<m;i++){const rn=q=>{const v=Math.sin((c*31+i)*q)*43758.5;return v-Math.floor(v);},f=clamp((i/(m-1)-.5)*2+(rn(12.9)-.5)*.3,-1.1,1.1);st.push({x:x0+f*38*k,h:(46+44*Math.cos(f*1.35)+rn(78.2)*46)*k,f:f+(rn(39.4)-.5)*.7,ph:c*1.7+i*.31,c:c%3,b:0});}}
+    st.sort((a,b)=>b.h-a.h);
+    if(calm)draw(0);
+  }
+  function draw(t){
+    if(!seen&&!calm)return;
+    g.clearRect(0,0,w,h);const r=cv.getBoundingClientRect(),mx=mouse.x-r.left,my=mouse.y-r.top,y0=h*.72;
+    const fl=g.createLinearGradient(0,y0-50,0,h);fl.addColorStop(0,'rgba(90,50,200,0)');fl.addColorStop(.35,'rgba(60,28,150,.5)');fl.addColorStop(1,'rgba(5,1,21,1)');
+    g.fillStyle=fl;g.beginPath();g.moveTo(0,h);for(let x=0;x<=w+20;x+=20)g.lineTo(x,y0+Math.sin(x*.006)*14+Math.sin(x*.017+2)*6-6);g.lineTo(w,h);g.fill();
+    st.forEach(s=>{
+      const by=y0+Math.sin(s.x*.006)*14+Math.sin(s.x*.017+2)*6+8;let push=0;const dx=s.x-mx,dy=by-s.h*.6-my,d=Math.hypot(dx,dy);
+      if(d<150)push=(1-d/150)*58*Math.sign(dx||1);
+      s.b+=(push-s.b)*.09;
+      const sw=Math.sin(t*.0011+s.ph)*10+Math.sin(t*.0007+s.x*.01)*12,tx=s.x+s.f*30+sw+s.b,ty=by-s.h+Math.abs(s.b)*.35;
+      const cc=[[238,155,255],[166,139,255],[255,170,175]][s.c],gr=g.createLinearGradient(0,by,0,ty);gr.addColorStop(0,`rgba(${cc},.12)`);gr.addColorStop(1,`rgba(${cc},.8)`);
+      g.strokeStyle=gr;g.lineWidth=6;g.lineCap='round';g.beginPath();g.moveTo(s.x,by);g.quadraticCurveTo(s.x+s.f*5-sw*.35,by-s.h*.55,tx,ty);g.stroke();
+      g.fillStyle='rgba(255,214,186,.95)';g.beginPath();g.arc(tx,ty,4.2,0,6.283);g.fill();
+      g.fillStyle='rgba(255,196,155,.14)';g.beginPath();g.arc(tx,ty,11,0,6.283);g.fill();
+    });
+  }
+  new ResizeObserver(size).observe(cv);new IntersectionObserver(e=>{seen=e[0].isIntersecting;}).observe(cv);
+  return draw;
+})();
+
+/* ── Общий цикл ── */
+let prev=performance.now();
+function frame(t){
+  const dt=clamp((t-prev)/1000,0,.1);prev=t;
+  drawWater(t);if(Jelly)Jelly.tick(dt);drawCreatures(dt);bed(t);glints();
+  requestAnimationFrame(frame);
+}
+if(calm){drawWater(0);if(Jelly)Jelly.still();}
+else requestAnimationFrame(frame);
+
+/* ── Стекло: блик на кромке, наклон карточек ── */
+const glassEls=[...document.querySelectorAll('.glass')];
+let gx0=0,gy0=0,gs0=0;
+function glints(){
+  if(mouse.x===gx0&&mouse.y===gy0&&scrollY===gs0)return;gx0=mouse.x;gy0=mouse.y;gs0=scrollY;
+  glassEls.forEach(el=>{const b=el.getBoundingClientRect();if(b.bottom<-50||b.top>innerHeight+50)return;el.style.setProperty('--mx',(mouse.x-b.left).toFixed(1)+'px');el.style.setProperty('--my',(mouse.y-b.top).toFixed(1)+'px');});
+  document.body.classList.toggle('near-jelly',!!Jelly&&Jelly.hit(mouse.x,mouse.y));
+}
+if(!calm&&window.matchMedia('(hover: hover)').matches)document.querySelectorAll('.course-card').forEach(el=>{
+  el.addEventListener('pointermove',e=>{const b=el.parentElement.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;el.classList.add('tilting');el.style.setProperty('--ry',(x*7).toFixed(2)+'deg');el.style.setProperty('--rx',(-y*7).toFixed(2)+'deg');});
+  el.addEventListener('pointerleave',()=>{el.classList.remove('tilting');el.style.setProperty('--ry','0deg');el.style.setProperty('--rx','0deg');});
+});
+
+/* Линза: карта смещений по форме панели преломляет воду у кромки. Работает в браузерах на Chromium, в остальных остаётся размытие */
+(function(){
+  const chromium=!!window.chrome&&CSS.supports('backdrop-filter','url(#a)');
+  if(!chromium)return;
+  const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('class','sprite');document.body.appendChild(svg);
+  document.querySelectorAll('[data-lens]').forEach((el,i)=>{
+    const bezel=+el.dataset.lens,blur=+el.dataset.blur,id='lens-'+i,f=document.createElementNS(NS,'filter');
+    f.id=id;f.setAttribute('color-interpolation-filters','sRGB');f.setAttribute('filterUnits','userSpaceOnUse');f.setAttribute('primitiveUnits','userSpaceOnUse');svg.appendChild(f);
+    let lw=0,lh=0,timer;
+    const build=()=>{
+      const w=el.offsetWidth,h=el.offsetHeight;if(!w||!h||(w===lw&&h===lh))return;lw=w;lh=h;
+      const q=w*h>300000?.34:.5,mw=Math.round(w*q),mh=Math.round(h*q),cv=document.createElement('canvas');cv.width=mw;cv.height=mh;
+      const g=cv.getContext('2d'),im=g.createImageData(mw,mh),d=im.data,r=Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,w/2,h/2),bz=Math.min(bezel,h/2);
+      for(let y=0;y<mh;y++)for(let x=0;x<mw;x++){
+        const px=(x+.5)/q-w/2,py=(y+.5)/q-h/2,ax=Math.abs(px)-(w/2-r),ay=Math.abs(py)-(h/2-r);
+        let nx,ny,dist;
+        if(ax>0&&ay>0){const l=Math.hypot(ax,ay)||1;nx=ax/l;ny=ay/l;dist=r-l;}
+        else if(ax>ay){nx=1;ny=0;dist=r-ax;}else{nx=0;ny=1;dist=r-ay;}
+        nx*=Math.sign(px);ny*=Math.sign(py);
+        const k=clamp(1-dist/bz,0,1),s=k*k*k*.5,o=(y*mw+x)*4;
+        d[o]=clamp(127.5-nx*s*255,0,255);d[o+1]=clamp(127.5-ny*s*255,0,255);d[o+2]=128;d[o+3]=255;
+      }
+      g.putImageData(im,0,0);
+      const url=cv.toDataURL(),sc=bezel*2.1;
+      f.setAttribute('x',0);f.setAttribute('y',0);f.setAttribute('width',w);f.setAttribute('height',h);
+      const ch=(k,m)=>`<feDisplacementMap in="b" in2="m" scale="${sc*k}" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="d" type="matrix" values="${m}" result="c${k*100|0}"/>`;
+      f.innerHTML=`<feGaussianBlur in="SourceGraphic" stdDeviation="${blur}" result="b"/><feImage href="${url}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/>`
+        +ch(1,'1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0')+ch(.92,'0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 1 0')+ch(.84,'0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0 0 1 0')
+        +`<feBlend in="c100" in2="c92" mode="screen" result="rg"/><feBlend in="rg" in2="c84" mode="screen"/>`;
+      el.style.backdropFilter=`url(#${id}) saturate(1.2)`;
+    };
+    new ResizeObserver(()=>{clearTimeout(timer);timer=setTimeout(build,lw?180:0);}).observe(el);
+  });
+})();
+
+/* ── Пузырьки из нажатой кнопки ── */
+function bubbles(x,y,n){
+  if(calm)return;
+  for(let i=0;i<n;i++){
+    const b=document.createElement('i'),s=7+Math.random()*20,dx=(Math.random()-.5)*130,dy=-(110+Math.random()*230);
+    b.className='bubble';b.style.cssText=`width:${s}px;height:${s}px;left:${x-s/2}px;top:${y-s/2}px`;document.body.appendChild(b);
+    b.animate([{transform:'translate(0,0) scale(.2)',opacity:1},{transform:`translate(${dx*.7}px,${dy*.45}px) scale(1)`,opacity:1,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(1.15)`,opacity:1,offset:.93},{transform:`translate(${dx}px,${dy}px) scale(1.7)`,opacity:0}],{duration:1100+Math.random()*1100,easing:'cubic-bezier(.2,.6,.4,1)'}).onfinish=()=>b.remove();
+  }
+}
+document.addEventListener('click',e=>{if(e.target.closest('.btn'))bubbles(e.clientX||innerWidth/2,e.clientY||innerHeight/2,9);});
+
+/* ── Счётчик онлайн ── */
 let online=160+Math.floor(Math.random()*80);
 const onlineEl=document.getElementById('online-count');
 onlineEl.textContent=online;
 function stepOnline(){const delta=Math.floor(Math.random()*5)-2;online=Math.max(140,Math.min(340,online+delta));const target=online;let shown=parseInt(onlineEl.textContent)||target;const dir=target>shown?1:-1;if(shown===target){setTimeout(stepOnline,3000+Math.random()*4000);return;}const tick=setInterval(()=>{shown+=dir;onlineEl.textContent=shown;if(shown===target){clearInterval(tick);setTimeout(stepOnline,3000+Math.random()*4000);}},90);}
 setTimeout(stepOnline,3500+Math.random()*3000);
 
-/* ══════════════════════════════════════
-   ЛОГО — загрузка по URL
-   Способ 1: поставь data-logo-url="https://..." на теге .logo
-   Способ 2: вызови loadLogo('https://...')
-   Способ 3: замени src фавикона в <head>
-══════════════════════════════════════ */
+/* ── Логотип и фавикон ──
+   Адрес логотипа задаётся в data-logo-url или вызовом loadLogo('https://...'),
+   фавикон меняется вызовом setFavicon('https://...') */
 function loadLogo(url){
   if(!url) return;
   const img=document.getElementById('logo-img');
   const def=document.getElementById('logo-default');
   img.onload=()=>{img.style.display='block';def.style.display='none';};
-  img.onerror=()=>{};
+  img.onerror=()=>{img.style.display='none';def.style.display='block';};
   img.src=url;
 }
-/* ══════════════════════════════════════
-   ФАВИКОН — замена по URL
-   Вызов: setFavicon('https://...')
-══════════════════════════════════════ */
 function setFavicon(url){document.getElementById('favicon').href=url;}
-
-// Автозапуск из data-logo-url
 const logoEl=document.querySelector('.logo[data-logo-url]');
 if(logoEl){const u=logoEl.getAttribute('data-logo-url');if(u&&u.trim())loadLogo(u.trim());}
 
-/* ── КАРТОЧКА: фото курса ── */
-function loadCardImage(url){const u=url||document.getElementById('card-img-url').value.trim();if(!u)return;const img=document.getElementById('card-course-img');img.onload=()=>{img.style.display='block';img.parentElement.querySelector('.mc-img-placeholder').style.display='none';img.parentElement.querySelector('.mc-img-input-wrap').style.display='none';};img.onerror=()=>{showToast('❌ Не удалось загрузить картинку');};img.src=u;}
+/* ── Фото курса в карточке ── */
+function loadCardImage(url){const u=url||document.getElementById('card-img-url').value.trim();if(!u)return;const img=document.getElementById('card-course-img');img.onload=()=>{img.style.display='block';img.parentElement.querySelector('.mc-img-placeholder').style.display='none';img.parentElement.querySelector('.mc-img-input-wrap').style.display='none';};img.onerror=()=>{showToast('Не удалось загрузить картинку');};img.src=u;}
 document.getElementById('card-img-url').addEventListener('keydown',e=>{if(e.key==='Enter')loadCardImage();});
 
-// Аватары — src уже вписан в HTML, просто показываем и прячем инициалы
+/* ── Фото команды: после загрузки скрывают инициалы ── */
 document.querySelectorAll('.team-member').forEach((m)=>{
   const img=m.querySelector('.tm-av-img'),init=m.querySelector('.tm-av');
   if(img && img.src && img.src !== window.location.href){
@@ -842,37 +1441,50 @@ document.querySelectorAll('.team-member').forEach((m)=>{
   }
 });
 
-/* ── МОДАЛКИ ── */
-function openModal(id){document.getElementById(id).classList.add('open');document.body.style.overflow='hidden';}
-function closeModal(el){const overlay=el.classList.contains('modal-overlay')?el:el.closest('.modal-overlay');if(overlay){overlay.classList.remove('open');document.body.style.overflow='';}}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.modal-overlay.open').forEach(m=>m.classList.remove('open'));document.body.style.overflow='';});
+/* ── Модальные окна ── */
+let opener=null;
+function openModal(id){const m=document.getElementById(id);opener=document.activeElement;m.classList.add('open');document.body.style.overflow='hidden';m.querySelector('.modal').scrollTop=0;setTimeout(()=>m.querySelector('.modal-close').focus({preventScroll:true}),60);}
+function closeModal(el){const overlay=el.classList.contains('modal-overlay')?el:el.closest('.modal-overlay');if(overlay){overlay.classList.remove('open');document.body.style.overflow='';if(opener&&opener.focus)opener.focus({preventScroll:true});}}
+document.addEventListener('keydown',e=>{
+  const m=document.querySelector('.modal-overlay.open');if(!m)return;
+  if(e.key==='Escape')closeModal(m);
+  if(e.key==='Tab'){const f=[...m.querySelectorAll('button,a[href]')].filter(x=>x.offsetParent&&getComputedStyle(x).visibility!=='hidden'),a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}
+});
 
-/* ── КОПИРОВАНИЕ КОНТАКТОВ ── */
-function copyContact(text,el){navigator.clipboard.writeText(text).then(()=>{const btn=el.querySelector('.ci-copy');btn.textContent='Скопировано ✓';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Копировать';btn.classList.remove('copied');},2000);showToast('✓ Скопировано: '+text);});}
+/* ── Копирование контактов ── */
+function copyContact(text,el){navigator.clipboard.writeText(text).then(()=>{const btn=el.querySelector('.ci-copy');btn.textContent='Скопировано';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Копировать';btn.classList.remove('copied');},2000);showToast('Скопировано: '+text);});}
 
-/* ── FAQ АККОРДЕОН ── */
-function toggleFaq(q){const item=q.closest('.faq-item'),open=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));if(!open)item.classList.add('open');}
+/* ── FAQ ── */
+function toggleFaq(q){const item=q.closest('.faq-item'),open=item.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(i=>{i.classList.remove('open');i.querySelector('.faq-q').setAttribute('aria-expanded','false');});if(!open){item.classList.add('open');q.setAttribute('aria-expanded','true');}}
 
-/* ── TOAST ── */
-function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+/* ── Уведомление ── */
+let toastTimer;
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3000);}
 
-/* ── ВАЛИДАЦИЯ ── */
+/* ── Проверка полей ── */
 function setHint(id,msg,type){const e=document.getElementById(id);if(e){e.textContent=msg;e.className='field-hint '+type;}}
 function setFs(input,ok){input.classList.remove('ok','err');if(ok!==null)input.classList.add(ok?'ok':'err');}
-function validateName(input){const v=input.value.trim(),hid='h-'+input.id.replace('f-','');if(!v){setFs(input,null);setHint(hid,'','');return false;}const ok=/^[a-zA-Zа-яёА-ЯЁ\s\-]{2,}$/.test(v);setFs(input,ok);setHint(hid,ok?'✓ Отлично':'Только буквы, мин. 2 символа',ok?'ok':'err');return ok;}
-function validateEmail(input){const v=input.value.trim();if(!v){setFs(input,null);setHint('h-email','','');return false;}const ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);if(ok){setFs(input,true);setHint('h-email','✓ Email выглядит правильно','ok');return true;}if(!v.includes('@'))setHint('h-email','Не похоже на email — нет символа @','err');else if(!v.split('@')[1]?.includes('.'))setHint('h-email','Укажи домен (например .com)','err');else if(/[а-яА-ЯёЁ]/.test(v))setHint('h-email','Email должен быть на латинице','err');else setHint('h-email','Такой email не существует — проверь формат','err');setFs(input,false);return false;}
-function validatePhone(input){const raw=input.value.trim();if(!raw){setFs(input,null);setHint('h-phone','','');return false;}if(/[a-zA-Zа-яА-ЯёЁ]/.test(raw)){setHint('h-phone','Номер не должен содержать буквы','err');setFs(input,false);return false;}const d=raw.replace(/[\s\(\)\-\+]/g,'');if(d.length<10){setHint('h-phone','Слишком мало цифр','err');setFs(input,false);return false;}if(d.length>15){setHint('h-phone','Слишком много цифр','err');setFs(input,false);return false;}const ok=/^(7|8)\d{10}$/.test(d)||(raw.startsWith('+')&&d.length>=10);setFs(input,ok);setHint('h-phone',ok?'✓ Номер выглядит правильно':'Используй формат +7 (999) 000-00-00',ok?'ok':'err');return ok;}
-function submitForm(){const n=validateName(document.getElementById('f-name')),l=validateName(document.getElementById('f-lname')),e=validateEmail(document.getElementById('f-email')),p=validatePhone(document.getElementById('f-phone')),c=document.getElementById('f-course').value;if(!c){const s=document.getElementById('f-course');s.classList.add('err');setTimeout(()=>s.classList.remove('err'),2000);}if(!n||!l||!e||!p||!c)return;document.getElementById('order-form').style.display='none';document.getElementById('ok-msg').style.display='block';}
+function validateName(input){const v=input.value.trim(),hid='h-'+input.id.replace('f-','');if(!v){setFs(input,null);setHint(hid,'','');return false;}const ok=/^[a-zA-Zа-яёА-ЯЁ\s\-]{2,}$/.test(v);setFs(input,ok);setHint(hid,ok?'Отлично':'Только буквы, мин. 2 символа',ok?'ok':'err');return ok;}
+function validateEmail(input){const v=input.value.trim();if(!v){setFs(input,null);setHint('h-email','','');return false;}const ok=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);if(ok){setFs(input,true);setHint('h-email','Email выглядит правильно','ok');return true;}if(!v.includes('@'))setHint('h-email','Не похоже на email — нет символа @','err');else if(!v.split('@')[1]?.includes('.'))setHint('h-email','Укажи домен (например .com)','err');else if(/[а-яА-ЯёЁ]/.test(v))setHint('h-email','Email должен быть на латинице','err');else setHint('h-email','Такой email не существует — проверь формат','err');setFs(input,false);return false;}
+function validatePhone(input){const raw=input.value.trim();if(!raw){setFs(input,null);setHint('h-phone','','');return false;}if(/[a-zA-Zа-яА-ЯёЁ]/.test(raw)){setHint('h-phone','Номер не должен содержать буквы','err');setFs(input,false);return false;}const d=raw.replace(/[\s\(\)\-\+]/g,'');if(d.length<10){setHint('h-phone','Слишком мало цифр','err');setFs(input,false);return false;}if(d.length>15){setHint('h-phone','Слишком много цифр','err');setFs(input,false);return false;}const ok=/^(7|8)\d{10}$/.test(d)||(raw.startsWith('+')&&d.length>=10);setFs(input,ok);setHint('h-phone',ok?'Номер выглядит правильно':'Используй формат +7 (999) 000-00-00',ok?'ok':'err');return ok;}
+function needField(id,hid,msg){const f=document.getElementById(id);if(!f.value.trim()){setFs(f,false);if(hid)setHint(hid,msg,'err');}}
+function submitForm(){
+  const n=validateName(document.getElementById('f-name')),l=validateName(document.getElementById('f-lname')),e=validateEmail(document.getElementById('f-email')),p=validatePhone(document.getElementById('f-phone')),c=document.getElementById('f-course').value;
+  if(!c){const s=document.getElementById('f-course');s.classList.add('err');setTimeout(()=>s.classList.remove('err'),2000);}
+  if(!n||!l||!e||!p||!c){needField('f-name','h-name','Укажи имя');needField('f-lname','h-lname','Укажи фамилию');needField('f-email','h-email','Укажи email');needField('f-phone','h-phone','Укажи телефон');return;}
+  document.getElementById('order-form').style.display='none';document.getElementById('ok-msg').style.display='block';
+  if(Jelly)Jelly.poke();
+}
 
-/* ── NAV + REVEAL ── */
+/* ── Навигация и всплытие панелей ── */
 window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>30));
 
-// Плавный скролл с учётом фиксированного хедера (80px)
+/* Плавная прокрутка с учётом закреплённой шапки */
 function goTo(id){
   const el=document.getElementById(id);
   if(!el) return;
-  const y=el.getBoundingClientRect().top+window.scrollY-80;
-  window.scrollTo({top:y,behavior:"smooth"});
+  const y=el.getBoundingClientRect().top+parseFloat(getComputedStyle(el).paddingTop)+window.scrollY-104;
+  window.scrollTo({top:y,behavior:calm?'auto':'smooth'});
 }
 const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");ro.unobserve(e.target);}});},{threshold:.1});
 document.querySelectorAll(".reveal").forEach(el=>ro.observe(el));
